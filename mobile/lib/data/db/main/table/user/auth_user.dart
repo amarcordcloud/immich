@@ -17,7 +17,7 @@ class AuthUserEntity extends Table with DriftDefaultsMixin {
   IntColumn get avatarColor => intEnum<AvatarColor>()();
 
   // Quota
-  IntColumn get quotaSizeInBytes => integer().withDefault(const Constant(-1))();
+  IntColumn get quotaSizeInBytes => integer().withDefault(const Constant(0))();
   IntColumn get quotaUsageInBytes => integer().withDefault(const Constant(0))();
 
   // Locked Folder
