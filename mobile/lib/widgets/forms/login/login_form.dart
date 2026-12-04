@@ -71,12 +71,12 @@ class LoginForm extends HookConsumerWidget {
     final isOauthEnable = useState<bool>(false);
     final isPasswordLoginEnable = useState<bool>(false);
     final isPasskeyEnable = useState<bool>(false);
-    final oAuthButtonLabel = useState<String>('OAuth');
+    final hasAutoLaunchedOAuth = useRef(false);
     final logoAnimationController = useAnimationController(duration: const Duration(seconds: 60));
     unawaited(logoAnimationController.repeat());
     final serverInfo = ref.watch(serverInfoProvider);
     final warningMessage = useState<String?>(null);
-    final loginFormKey = GlobalKey<FormState>();
+    final loginFormKey = useMemoized(GlobalKey<FormState>.new);
     final ValueNotifier<String?> serverEndpoint = useState<String?>(null);
     final isConnecting = useState<bool>(false);
 
@@ -117,12 +117,10 @@ class LoginForm extends HookConsumerWidget {
         }
 
         final features = serverInfo.serverFeatures;
-        final config = serverInfo.serverConfig;
 
         isOauthEnable.value = features.oauthEnabled;
         isPasswordLoginEnable.value = features.passwordLogin;
         isPasskeyEnable.value = passkeyEnabled;
-        oAuthButtonLabel.value = config.oauthButtonText.isNotEmpty ? config.oauthButtonText : 'OAuth';
 
         serverEndpoint.value = endpoint;
       } on ApiException catch (e) {
@@ -373,6 +371,11 @@ class LoginForm extends HookConsumerWidget {
             return;
           }
         } catch (error, stack) {
+          // The user dismissed the sign-in sheet: leave the button on screen without an error
+          if (error is PlatformException && error.code == 'CANCELED') {
+            return;
+          }
+
           log.severe('Error logging in with OAuth: $error', stack);
 
           if (!context.mounted) {
@@ -527,14 +530,22 @@ class LoginForm extends HookConsumerWidget {
                 if (isOauthEnable.value)
                   ImmichForm(
                     onSubmit: oAuthLogin,
-                    submitText: oAuthButtonLabel.value,
+                    submitText: context.t.login_with_amarcord_account,
                     submitIcon: Icons.pin_outlined,
-                    builder: (context, _) => isPasswordLoginEnable.value
-                        ? Padding(
-                            padding: const EdgeInsets.only(left: 18.0, right: 18.0, top: 12.0),
-                            child: Divider(color: context.isDarkTheme ? Colors.white : Colors.black, height: 5),
-                          )
-                        : const SizedBox.shrink(),
+                    builder: (context, form) {
+                      // Start the sign-in once; the button stays available to retry
+                      if (!hasAutoLaunchedOAuth.value) {
+                        hasAutoLaunchedOAuth.value = true;
+                        WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(form.submit()));
+                      }
+
+                      return isPasswordLoginEnable.value
+                          ? Padding(
+                              padding: const EdgeInsets.only(left: 18.0, right: 18.0, top: 12.0),
+                              child: Divider(color: context.isDarkTheme ? Colors.white : Colors.black, height: 5),
+                            )
+                          : const SizedBox.shrink();
+                    },
                   ),
                 if (isPasskeyEnable.value)
                   ImmichForm(

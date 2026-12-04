@@ -78,9 +78,11 @@ export class AuthService extends BaseService {
 
   async logout(auth: AuthDto, authType: AuthType): Promise<LogoutResponseDto> {
     let oauthBearerToken: string | undefined;
+    let oauthSid: string | undefined;
     if (auth.session) {
       const session = await this.sessionRepository.get(auth.session.id);
       oauthBearerToken = session?.oauthBearerToken ?? undefined;
+      oauthSid = session?.oauthSid ?? undefined;
       await this.sessionRepository.delete(auth.session.id);
       await this.eventRepository.emit('SessionDelete', { sessionId: auth.session.id });
     }
@@ -88,6 +90,7 @@ export class AuthService extends BaseService {
     return {
       successful: true,
       redirectUri: await this.getLogoutEndpoint(authType, oauthBearerToken),
+      oauthSid,
     };
   }
 
@@ -676,6 +679,7 @@ export class AuthService extends BaseService {
       isElevated: !!auth.session?.hasElevatedPermission,
       expiresAt: session?.expiresAt?.toISOString(),
       pinExpiresAt: session?.pinExpiresAt?.toISOString(),
+      oauthSid: session?.oauthSid ?? undefined,
     };
   }
 }

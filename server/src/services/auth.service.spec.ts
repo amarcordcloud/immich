@@ -188,6 +188,7 @@ describe(AuthService.name, () => {
         id: auth.session!.id,
         expiresAt: null,
         oauthBearerToken: 'id-token',
+        oauthSid: null,
         pinExpiresAt: null,
       });
       mocks.session.delete.mockResolvedValue();
@@ -239,6 +240,7 @@ describe(AuthService.name, () => {
         id: auth.session!.id,
         expiresAt: null,
         oauthBearerToken: null,
+        oauthSid: null,
         pinExpiresAt: null,
       });
       mocks.session.delete.mockResolvedValue();
@@ -250,6 +252,20 @@ describe(AuthService.name, () => {
 
       expect(mocks.session.delete).toHaveBeenCalledWith('token123');
       expect(mocks.event.emit).toHaveBeenCalledWith('SessionDelete', { sessionId: 'token123' });
+    });
+
+    it('should return the OAuth session id of the deleted session', async () => {
+      const auth = { user: { id: '123' }, session: { id: 'token123' } } as AuthDto;
+      mocks.session.get.mockResolvedValue({
+        id: auth.session!.id,
+        expiresAt: null,
+        oauthBearerToken: null,
+        oauthSid: 'oauth-sid',
+        pinExpiresAt: null,
+      });
+      mocks.session.delete.mockResolvedValue();
+
+      await expect(sut.logout(auth, AuthType.Password)).resolves.toMatchObject({ oauthSid: 'oauth-sid' });
     });
 
     it('should return the default redirect if auth type is OAUTH but oauth is not enabled', async () => {
@@ -1654,6 +1670,29 @@ describe(AuthService.name, () => {
       mocks.crypto.compareBcrypt.mockImplementation((a, b) => `${a} (hashed)` === b);
 
       await expect(sut.resetPinCode(AuthFactory.create(user), { pinCode: '000000' })).rejects.toThrow('Wrong PIN code');
+    });
+  });
+
+  describe('getAuthStatus', () => {
+    it('should return the OAuth session id of the current session', async () => {
+      const auth = { user: { id: '123' }, session: { id: 'token123' } } as AuthDto;
+      mocks.user.getForPinCode.mockResolvedValue({ pinCode: null, password: '' });
+      mocks.session.get.mockResolvedValue({
+        id: auth.session!.id,
+        expiresAt: null,
+        oauthBearerToken: null,
+        oauthSid: 'oauth-sid',
+        pinExpiresAt: null,
+      });
+
+      await expect(sut.getAuthStatus(auth)).resolves.toMatchObject({ oauthSid: 'oauth-sid' });
+    });
+
+    it('should omit the OAuth session id without a session', async () => {
+      const auth = { user: { id: '123' } } as AuthDto;
+      mocks.user.getForPinCode.mockResolvedValue({ pinCode: null, password: '' });
+
+      await expect(sut.getAuthStatus(auth)).resolves.toHaveProperty('oauthSid', undefined);
     });
   });
 });

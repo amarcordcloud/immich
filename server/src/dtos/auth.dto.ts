@@ -125,6 +125,7 @@ const LogoutResponseSchema = z
   .object({
     successful: z.boolean().describe('Logout successful'),
     redirectUri: z.string().describe('Redirect URI'),
+    oauthSid: z.string().optional().describe('OAuth session ID'),
   })
   .meta({ id: 'LogoutResponseDto' });
 
@@ -200,6 +201,7 @@ const AuthStatusResponseSchema = z
     isElevated: z.boolean().describe('Is elevated session'),
     expiresAt: z.string().optional().describe('Session expiration date'),
     pinExpiresAt: z.string().optional().describe('PIN expiration date'),
+    oauthSid: z.string().optional().describe('OAuth session ID'),
   })
   .meta({ id: 'AuthStatusResponseDto' });
 

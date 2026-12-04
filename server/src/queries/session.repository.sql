@@ -5,7 +5,8 @@ select
   "id",
   "expiresAt",
   "pinExpiresAt",
-  "oauthBearerToken"
+  "oauthBearerToken",
+  "oauthSid"
 from
   "session"
 where

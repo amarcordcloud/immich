@@ -1,5 +1,5 @@
 /**
- * Immich
+ * Amarcord
  * 3.4.2
  * DO NOT MODIFY - This file has been generated using oazapfts.
  * See https://www.npmjs.com/package/oazapfts
@@ -1499,6 +1499,8 @@ export type LoginResponseDto = {
     userId: string;
 };
 export type LogoutResponseDto = {
+    /** OAuth session ID */
+    oauthSid?: string;
     /** Redirect URI */
     redirectUri: string;
     /** Logout successful */
@@ -1533,6 +1535,8 @@ export type AuthStatusResponseDto = {
     expiresAt?: string;
     /** Is elevated session */
     isElevated: boolean;
+    /** OAuth session ID */
+    oauthSid?: string;
     /** Has password set */
     password: boolean;
     /** Has PIN code set */
@@ -7050,6 +7054,21 @@ export function getServerStatistics(opts?: Oazapfts.RequestOpts) {
         status: 200;
         data: ServerStatsResponseDto;
     }>("/server/statistics", {
+        ...opts
+    }));
+}
+/**
+ * Get user statistics
+ */
+export function getServerUserStatistics({ userId }: {
+    userId: string;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: UsageByUserDto;
+    }>(`/server/statistics/user${QS.query(QS.explode({
+        userId
+    }))}`, {
         ...opts
     }));
 }
