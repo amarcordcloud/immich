@@ -1361,6 +1361,7 @@
   "login_has_been_disabled": "Login er blevet deaktiveret",
   "login_password_changed_error": "Der opstod en fejl i opdateringen af dit kodeord",
   "login_password_changed_success": "Kodeordet blev opdateret",
+  "login_with_amarcord_account": "Log ind med Amarcord-konto",
   "logout_all_device_confirmation": "Er du sikker på, at du vil logge ud af alle enheder?",
   "logout_this_device_confirmation": "Er du sikker på, at du vil logge denne enhed ud?",
   "logs": "Logs",

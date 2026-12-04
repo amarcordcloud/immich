@@ -1372,6 +1372,7 @@
   "login_has_been_disabled": "Inloggen is uitgeschakeld",
   "login_password_changed_error": "Er is een fout opgetreden bij het bijwerken van je wachtwoord",
   "login_password_changed_success": "Wachtwoord succesvol bijgewerkt",
+  "login_with_amarcord_account": "Inloggen met Amarcord-account",
   "login_with_passkey": "Inloggen met passkey",
   "logout_all_device_confirmation": "Weet je zeker dat je wilt uitloggen op alle apparaten?",
   "logout_this_device_confirmation": "Weet je zeker dat je wilt uitloggen op dit apparaat?",

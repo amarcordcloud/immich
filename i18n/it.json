@@ -1373,6 +1373,7 @@
   "login_has_been_disabled": "Il login è stato disabilitato",
   "login_password_changed_error": "C'è stato un errore durante l'aggiornamento della password",
   "login_password_changed_success": "Password aggiornata con successo",
+  "login_with_amarcord_account": "Accedi con l'account Amarcord",
   "login_with_passkey": "Accedi con passkey",
   "logout_all_device_confirmation": "Sei sicuro di volerti disconnettere da tutti i dispositivi?",
   "logout_this_device_confirmation": "Sei sicuro di volerti disconnettere da questo dispositivo?",

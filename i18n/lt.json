@@ -1349,6 +1349,7 @@
   "login_has_been_disabled": "Prisijungimas išjungtas",
   "login_password_changed_error": "Įvyko klaida atnaujinant jūsų slaptažodį",
   "login_password_changed_success": "Slaptažodis sėkmingai atnaujintas",
+  "login_with_amarcord_account": "Prisijungti su Amarcord paskyra",
   "logout_all_device_confirmation": "Ar tikrai norite atsijungti iš visų įrenginių?",
   "logout_this_device_confirmation": "Ar tikrai norite atsijungti iš šio prietaiso?",
   "logs": "Žurnalas",

@@ -1372,6 +1372,7 @@
   "login_has_been_disabled": "로그인이 비활성화됨",
   "login_password_changed_error": "비밀번호 변경 중 오류가 발생했습니다.",
   "login_password_changed_success": "비밀번호가 변경되었습니다.",
+  "login_with_amarcord_account": "Amarcord 계정으로 로그인",
   "login_with_passkey": "패스키로 로그인",
   "logout_all_device_confirmation": "모든 기기에서 로그아웃하시겠습니까?",
   "logout_this_device_confirmation": "이 기기에서 로그아웃하시겠습니까?",

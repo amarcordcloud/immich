@@ -1254,6 +1254,7 @@
   "login_has_been_disabled": "உள்நுழைவு முடக்கப்பட்டுள்ளது.",
   "login_password_changed_error": "உங்கள் கடவுச்சொல்லைப் புதுப்பிப்பதில் பிழை ஏற்பட்டது",
   "login_password_changed_success": "கடவுச்சொல் வெற்றிகரமாக புதுப்பிக்கப்பட்டது",
+  "login_with_amarcord_account": "Amarcord கணக்கில் புகுபதிவு செய்",
   "logout_all_device_confirmation": "எல்லா சாதனங்களையும் விட்டு வெளியேற விரும்புகிறீர்களா?",
   "logout_this_device_confirmation": "இந்த சாதனத்தை விட்டு வெளியேற விரும்புகிறீர்களா?",
   "logs": "பதிவுகள்",

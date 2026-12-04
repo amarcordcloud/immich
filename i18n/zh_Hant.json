@@ -1372,6 +1372,7 @@
   "login_has_been_disabled": "已停用登入功能",
   "login_password_changed_error": "密碼更新失敗",
   "login_password_changed_success": "密碼更新成功",
+  "login_with_amarcord_account": "使用 Amarcord 帳戶登入",
   "login_with_passkey": "使用通行密鑰登入",
   "logout_all_device_confirmation": "您確定要登出所有裝置嗎？",
   "logout_this_device_confirmation": "要登出這臺裝置嗎？",

@@ -4,7 +4,7 @@ const String kMobileMetadataKey = "mobile-app";
 
 // Hardcoded server URL used by the login flow (the server selection step is removed).
 // Can be overridden at build time with: --dart-define=SERVER_URL=https://your.server
-const String kServerUrl = String.fromEnvironment('SERVER_URL', defaultValue: 'https://photos.example.com');
+const String kServerUrl = String.fromEnvironment('SERVER_URL', defaultValue: 'https://app.amarcord.cloud');
 
 // Account/administration portal URL opened in the external browser.
 // Can be overridden at build time with: --dart-define=ACCOUNT_URL=https://account.example.com
@@ -50,9 +50,13 @@ const List<(String, String)> kWidgetNames = [
 
 const int kMinMonthsToEnableScrubberSnap = 12;
 
-const String kImmichAppStoreLink = "https://apps.apple.com/app/immich/id1613945652";
-const String kImmichPlayStoreLink = "https://play.google.com/store/apps/details?id=app.alextran.immich";
-const String kImmichLatestRelease = "https://github.com/immich-app/immich/releases/latest";
+const String kSupportEmail = 'hello@amarcord.cloud';
+
+// AGPL v3 section 13: users of the app must be offered the source code of this modified version
+const String kSourceCodeUrl = 'https://amarcord.cloud/opensource';
+const String kUpstreamAttribution =
+    'Amarcord is based on Immich (https://immich.app), open-source software licensed under the GNU AGPL v3. '
+    'Source code: $kSourceCodeUrl';
 
 const int kPhotoTabIndex = 0;
 const int kSearchTabIndex = 1;

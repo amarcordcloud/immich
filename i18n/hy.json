@@ -70,6 +70,7 @@
   "location_picker_choose_on_map": "Ընտրել քարտեզի վրա",
   "login_form_endpoint_url": "Սերվերի վերջնակետի URL",
   "login_password_changed_success": "Գաղտնաբառը հաջողությամբ փոփոխվել է",
+  "login_with_amarcord_account": "Մուտք գործել Amarcord հաշվով",
   "map_location_picker_page_use_location": "Օգտագործել այս տեղը",
   "map_location_service_disabled_title": "Տեղորոշման ծառայություններն անջատված են",
   "map_no_location_permission_title": "Տեղորոշման թույլտվությունը մերժված է",

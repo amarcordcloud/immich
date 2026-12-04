@@ -1347,6 +1347,7 @@
   "login_has_been_disabled": "লগইন নিষ্ক্রিয় করা হয়েছে",
   "login_password_changed_error": "আপনার পাসওয়ার্ড আপডেট করতে একটি ত্রুটি হয়েছে",
   "login_password_changed_success": "পাসওয়ার্ড সফলভাবে আপডেট হয়েছে",
+  "login_with_amarcord_account": "Amarcord অ্যাকাউন্ট দিয়ে লগইন করুন",
   "logout_all_device_confirmation": "আপনি কি নিশ্চিত যে আপনি সব ডিভাইস থেকে লগ আউট করতে চান?",
   "logout_this_device_confirmation": "আপনি কি নিশ্চিত যে আপনি এই ডিভাইস থেকে লগ আউট করতে চান?",
   "logs": "লগসমূহ",

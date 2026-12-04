@@ -1322,6 +1322,7 @@
   "login_has_been_disabled": "ലോഗിൻ പ്രവർത്തനരഹിതമാക്കി.",
   "login_password_changed_error": "നിങ്ങളുടെ പാസ്‌വേഡ് അപ്ഡേറ്റ് ചെയ്യുന്നതിൽ ഒരു പിശകുണ്ടായി",
   "login_password_changed_success": "പാസ്‌വേഡ് വിജയകരമായി അപ്ഡേറ്റ് ചെയ്തു",
+  "login_with_amarcord_account": "Amarcord അക്കൗണ്ട് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക",
   "logout_all_device_confirmation": "എല്ലാ ഉപകരണങ്ങളിൽ നിന്നും ലോഗ് ഔട്ട് ചെയ്യണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ?",
   "logout_this_device_confirmation": "ഈ ഉപകരണത്തിൽ നിന്ന് ലോഗ് ഔട്ട് ചെയ്യണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ?",
   "logs": "ലോഗുകൾ",

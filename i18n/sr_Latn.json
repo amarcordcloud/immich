@@ -1348,6 +1348,7 @@
   "login_has_been_disabled": "Prijava je onemogućena",
   "login_password_changed_error": "Došlo je do greške prilikom ažuriranja lozinke",
   "login_password_changed_success": "Lozinka je uspešno ažurirana",
+  "login_with_amarcord_account": "Prijava pomoću Amarcord naloga",
   "logout_all_device_confirmation": "Da li ste sigurni da želite da se odjavite sa svih uređaja?",
   "logout_this_device_confirmation": "Da li ste sigurni da želite da se odjavite sa ovog uređaja?",
   "logs": "Zapisnici",

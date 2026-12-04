@@ -1372,6 +1372,7 @@
   "login_has_been_disabled": "Die Anmeldung wurde deaktiviert",
   "login_password_changed_error": "Fehler beim Ändern deines Passwortes",
   "login_password_changed_success": "Passwort erfolgreich geändert",
+  "login_with_amarcord_account": "Mit Amarcord-Konto anmelden",
   "login_with_passkey": "Anmeldung mit Passkey",
   "logout_all_device_confirmation": "Bist du sicher, dass du alle Geräte abmelden willst?",
   "logout_this_device_confirmation": "Bist du sicher, dass du dieses Gerät abmelden willst?",

@@ -804,6 +804,7 @@
   "logged_out_device": "పరికరం లాగ్ అవుట్ చేయబడింది",
   "login": "లాగిన్",
   "login_has_been_disabled": "లాగిన్ నిలిపివేయబడింది.",
+  "login_with_amarcord_account": "Amarcord ఖాతాతో లాగిన్ అవ్వండి",
   "logout_all_device_confirmation": "మీరు ఖచ్చితంగా అన్ని పరికరాల నుండి లాగ్ అవుట్ చేయాలనుకుంటున్నారా?",
   "logout_this_device_confirmation": "మీరు ఖచ్చితంగా ఈ పరికరాన్ని లాగ్ అవుట్ చేయాలనుకుంటున్నారా?",
   "longitude": "రేఖాంశం",

@@ -1346,6 +1346,7 @@
   "login_has_been_disabled": "Вхід було вимкнено",
   "login_password_changed_error": "Не вдалося оновити пароль",
   "login_password_changed_success": "Пароль оновлено",
+  "login_with_amarcord_account": "Увійти з обліковим записом Amarcord",
   "logout_all_device_confirmation": "Ви впевнені, що хочете вийти з усіх пристроїв?",
   "logout_this_device_confirmation": "Ви впевнені, що хочете вийти з цього пристрою?",
   "logs": "Журнали",

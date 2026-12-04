@@ -25,7 +25,6 @@
   import { page } from '$app/state';
   import type { PageData } from './$types';
   import DuplicatesCompareControl from './DuplicatesCompareControl.svelte';
-  import LinkToDocs from './LinkToDocs.svelte';
 
   const query = createPreloadedQuery(getUserConfigQuery);
   const config = $derived(query.data);
@@ -258,7 +257,6 @@
     {#if duplicates && duplicates.length > 0}
       <Text size="small" color="muted" class="mb-4">
         {$t('duplicates_description')}
-        <LinkToDocs href="https://docs.immich.app/features/duplicates-utility" />
       </Text>
 
       {#key duplicates[duplicatesIndex].duplicateId}

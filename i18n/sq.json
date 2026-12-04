@@ -1346,6 +1346,7 @@
   "login_has_been_disabled": "Hyrja është çaktivizuar",
   "login_password_changed_error": "Ndodhi një gabim gjatë përditësimit të fjalëkalimit tënd",
   "login_password_changed_success": "Fjalëkalimi u përditësua me sukses",
+  "login_with_amarcord_account": "Hyr me llogarinë Amarcord",
   "logout_all_device_confirmation": "Je i sigurt që dëshiron të dalësh nga të gjitha pajisjet?",
   "logout_this_device_confirmation": "Je i sigurt që dëshiron të dalësh nga kjo pajisje?",
   "logs": "Regjistrat",

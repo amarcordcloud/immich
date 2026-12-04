@@ -1372,6 +1372,7 @@
   "login_has_been_disabled": "S’ha desactivat l’inici de sessió",
   "login_password_changed_error": "S’ha produït un error en actualitzar la contrasenya",
   "login_password_changed_success": "La contrasenya s’ha canviat correctament",
+  "login_with_amarcord_account": "Inicia la sessió amb el compte d’Amarcord",
   "login_with_passkey": "Inicia la sessió amb una clau d’accés",
   "logout_all_device_confirmation": "Segur que voleu tancar la sessió en tots els dispositius?",
   "logout_this_device_confirmation": "Segur que voleu tancar la sessió d’aquest dispositiu?",

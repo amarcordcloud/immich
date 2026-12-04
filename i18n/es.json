@@ -1372,6 +1372,7 @@
   "login_has_been_disabled": "El inicio de sesión ha sido deshabilitado",
   "login_password_changed_error": "Hubo un error actualizando la contraseña",
   "login_password_changed_success": "Contraseña cambiado con éxito",
+  "login_with_amarcord_account": "Iniciar sesión con la cuenta de Amarcord",
   "login_with_passkey": "Iniciar sesión con llave de acceso",
   "logout_all_device_confirmation": "¿Estás seguro de que quieres cerrar sesión en todos los dispositivos?",
   "logout_this_device_confirmation": "¿Estás seguro de que quieres cerrar sesión en este dispositivo?",

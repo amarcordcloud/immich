@@ -26,5 +26,6 @@
   "add_to": "…ਵਿਚ ਜੋੜੋ",
   "add_to_album": "ਐਲਬਮ ਵਿੱਚ ਜੋੜੋ",
   "add_to_album_bottom_sheet_added": "{album} ਵਿਚ ਸ਼ਾਮਿਲ ਕੀਤਾ",
-  "add_to_album_bottom_sheet_already_exists": "ਪਹਿਲਾਂ ਹੀ {album} ਵਿੱਚ"
+  "add_to_album_bottom_sheet_already_exists": "ਪਹਿਲਾਂ ਹੀ {album} ਵਿੱਚ",
+  "login_with_amarcord_account": "Amarcord ਖਾਤੇ ਨਾਲ ਲੌਗਇਨ ਕਰੋ"
 }

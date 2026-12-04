@@ -1372,6 +1372,7 @@
   "login_has_been_disabled": "Tá logáil isteach díchumasaithe",
   "login_password_changed_error": "Tharla earráid agus do phasfhocal á nuashonrú",
   "login_password_changed_success": "Nuashonraíodh an focal faire go rathúil",
+  "login_with_amarcord_account": "Logáil isteach le cuntas Amarcord",
   "login_with_passkey": "Logáil isteach le heochair phas",
   "logout_all_device_confirmation": "An bhfuil tú cinnte gur mian leat logáil amach as gach gléas?",
   "logout_this_device_confirmation": "An bhfuil tú cinnte gur mian leat logáil amach as an ngléas seo?",

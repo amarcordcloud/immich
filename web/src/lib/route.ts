@@ -164,10 +164,6 @@ export const Route = {
   },
 };
 
-export const ExternalRoute = {
-  docs: () => 'https://docs.immich.app/overview/quick-start',
-};
-
 export const ApiRoute = {
   // integrity checks
   integrityReportFile: (reportId: string) => `${getBaseUrl()}/admin/integrity/report/${reportId}/file`,

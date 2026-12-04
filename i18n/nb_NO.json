@@ -1372,6 +1372,7 @@
   "login_has_been_disabled": "Innlogging har blitt deaktivert",
   "login_password_changed_error": "Det skjedde en feil ved oppdatering av passordet",
   "login_password_changed_success": "Passord oppdatert",
+  "login_with_amarcord_account": "Logg inn med Amarcord-konto",
   "login_with_passkey": "Logg inn med passnøkkel",
   "logout_all_device_confirmation": "Vil du virkelig logge ut av alle enheter?",
   "logout_this_device_confirmation": "Vil du virkelig logge ut av denne enheten?",

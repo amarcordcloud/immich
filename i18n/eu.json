@@ -1326,6 +1326,7 @@
   "login_has_been_disabled": "Saioa hastea desgaitu da",
   "login_password_changed_error": "Errore bat gertatu da pasahitza eguneratzean",
   "login_password_changed_success": "Pasahitza arrakastaz eguneratu",
+  "login_with_amarcord_account": "Hasi saioa Amarcord kontuarekin",
   "logout_all_device_confirmation": "Ziur zaude gailu guztietan saioa amaitu nahi duzula?",
   "logout_this_device_confirmation": "Ziur zaude gailu honetan saioa amaitu nahi duzula?",
   "logs": "Erregistroak",

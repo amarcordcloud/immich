@@ -1372,6 +1372,7 @@
   "login_has_been_disabled": "La connexion a été désactivée",
   "login_password_changed_error": "Une erreur s'est produite lors de la mise à jour de votre mot de passe",
   "login_password_changed_success": "Mot de passe mis à jour avec succès",
+  "login_with_amarcord_account": "Se connecter avec le compte Amarcord",
   "login_with_passkey": "Se connecter avec la clé d'accès",
   "logout_all_device_confirmation": "Êtes-vous sûr de vouloir déconnecter tous les appareils ?",
   "logout_this_device_confirmation": "Êtes-vous sûr de vouloir déconnecter cet appareil ?",

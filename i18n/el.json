@@ -1351,6 +1351,7 @@
   "login_has_been_disabled": "Η σύνδεση έχει απενεργοποιηθεί",
   "login_password_changed_error": "Παρουσιάστηκε σφάλμα κατά την ενημέρωση του κωδικού πρόσβασής σας",
   "login_password_changed_success": "Ο κωδικός πρόσβασης ενημερώθηκε με επιτυχία",
+  "login_with_amarcord_account": "Σύνδεση με λογαριασμό Amarcord",
   "logout_all_device_confirmation": "Είστε βέβαιοι ότι θέλετε να αποσυνδεθείτε από όλες τις συσκευές;",
   "logout_this_device_confirmation": "Είστε βέβαιοι ότι θέλετε να αποσυνδεθείτε από αυτήν τη συσκευή;",
   "logs": "Καταγραφές",

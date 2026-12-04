@@ -1240,6 +1240,7 @@
   "login_has_been_disabled": "लॉगिन बंद केले आहे",
   "login_password_changed_error": "पासवर्ड अपडेट करताना त्रुटी आली",
   "login_password_changed_success": "पासवर्ड यशस्वीपणे अपडेट झाला",
+  "login_with_amarcord_account": "Amarcord खात्याने लॉगिन करा",
   "logout_all_device_confirmation": "तुम्हाला नक्की सर्व डिव्हाइसवरून लॉग आऊट करायचे आहे का?",
   "logout_this_device_confirmation": "तुम्हाला नक्की या डिव्हाइसवरून लॉग आऊट करायचे आहे का?",
   "logs": "लॉग्स",

@@ -1279,6 +1279,7 @@
   "login_has_been_disabled": "Pieteikšanās ir atspējota",
   "login_password_changed_error": "Atjaunojot paroli radās kļūda",
   "login_password_changed_success": "Parole veiksmīgi atjaunota",
+  "login_with_amarcord_account": "Pieslēgties ar Amarcord kontu",
   "logout_all_device_confirmation": "Vai tiešām vēlaties atteikties no visām ierīcēm?",
   "logout_this_device_confirmation": "Vai tiešām vēlaties atteikties no šīs ierīces?",
   "logs": "Žurnāli",

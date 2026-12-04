@@ -1330,6 +1330,7 @@
   "login_has_been_disabled": "تم تعطيل تسجيل الدخول",
   "login_password_changed_error": "كان هناك خطأ في تحديث كلمة المرور الخاصة بك",
   "login_password_changed_success": "تم تحديث كلمة السر بنجاح",
+  "login_with_amarcord_account": "تسجيل الدخول بحساب Amarcord",
   "logout_all_device_confirmation": "هل أنت متأكد أنك تريد تسجيل الخروج من جميع الأجهزة؟",
   "logout_this_device_confirmation": "هل أنت متأكد أنك تريد تسجيل الخروج من هذا الجهاز؟",
   "logs": "السجلات",
