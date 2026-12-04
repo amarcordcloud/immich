@@ -1,10 +1,10 @@
 <script lang="ts">
-  import FormatMessage from '#lib/elements/FormatMessage.svelte';
-  import { ExternalRoute } from '#lib/route.ts';
+  import UpstreamAttribution from '#lib/components/shared-components/UpstreamAttribution.svelte';
+  import { SOURCE_CODE_URL, SUPPORT_EMAIL } from '#lib/constants.ts';
   import { type ServerAboutResponseDto } from '@immich/sdk';
   import { Heading, Icon, Link, Modal, ModalBody, Stack, Text } from '@immich/ui';
-  import { mdiBugOutline, mdiFaceAgent, mdiGit, mdiGithub, mdiInformationOutline } from '@mdi/js';
-  import { siDiscord, type SimpleIcon } from 'simple-icons';
+  import { mdiBugOutline, mdiFaceAgent, mdiGit, mdiInformationOutline } from '@mdi/js';
+  import type { SimpleIcon } from 'simple-icons';
   import { t } from 'svelte-i18n';
 
   type Props = {
@@ -43,24 +43,13 @@
       </Stack>
     {/if}
 
-    <Heading size="tiny">{$t('official_immich_resources')}</Heading>
-    <Text>
-      <FormatMessage key="support_ensure_latest">
-        {#snippet children({ message })}
-          <Link href="https://github.com/immich-app/immich/releases">{message}</Link>
-        {/snippet}
-      </FormatMessage>
-    </Text>
-
-    <Stack class="mt-5">
-      {@render link(ExternalRoute.docs(), mdiInformationOutline, $t('documentation'))}
-      {@render link('https://github.com/immich-app/immich/', mdiGithub, $t('source'))}
-      {@render link('https://discord.immich.app', siDiscord, $t('discord'))}
-      {@render link(
-        'https://github.com/immich-app/immich/issues/new/choose',
-        mdiBugOutline,
-        $t('bugs_and_feature_requests'),
-      )}
+    <Stack>
+      {@render link(`mailto:${SUPPORT_EMAIL}`, mdiFaceAgent, SUPPORT_EMAIL)}
+      {@render link(SOURCE_CODE_URL, mdiGit, $t('source'))}
     </Stack>
+
+    <div class="mt-5">
+      <UpstreamAttribution />
+    </div>
   </ModalBody>
 </Modal>

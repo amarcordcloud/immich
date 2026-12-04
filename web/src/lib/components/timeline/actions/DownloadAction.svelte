@@ -15,7 +15,7 @@
     menuItem?: boolean;
   }
 
-  let { filename = 'immich', menuItem = false }: Props = $props();
+  let { filename = 'amarcord', menuItem = false }: Props = $props();
 
   const handleDownloadFiles = async () => {
     const assets = assetMultiSelectManager.assets;

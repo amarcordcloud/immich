@@ -11,6 +11,9 @@ import {
   VideoCodec,
 } from 'src/enum.js';
 
+export const SOURCE_CODE_URL = 'https://amarcord.cloud/opensource';
+export const SUPPORT_EMAIL = 'hello@amarcord.cloud';
+
 export const IMMICH_SERVER_START = 'Immich Server is listening';
 
 export const ErrorMessages = {

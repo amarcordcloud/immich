@@ -277,7 +277,7 @@
     "note_cannot_be_changed_later": "توجه: این را بعداً نمی‌توان تغییر داد!",
     "notification_email_from_address": "آدرس فرستنده",
     "notification_email_from_address_description": "آدرس ایمیل فرستنده، برای مثال: «سرور عکس Amarcord <noreply@example.com>». مطمئن شوید از آدرسی استفاده می‌کنید که اجازهٔ ارسال ایمیل از آن را دارید.",
-    "notification_email_host_description": "میزبان سرور ایمیل (مثلاً smtp.immich.app)",
+    "notification_email_host_description": "میزبان سرور ایمیل (مثلاً smtp.example.com)",
     "notification_email_ignore_certificate_errors": "نادیده‌گرفتن خطاهای گواهی",
     "notification_email_ignore_certificate_errors_description": "نادیده‌گرفتن خطاهای اعتبارسنجی گواهی TLS (توصیه نمی‌شود)",
     "notification_email_password_description": "گذرواژه برای احراز هویت با سرور ایمیل",

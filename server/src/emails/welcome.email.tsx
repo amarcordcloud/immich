@@ -40,7 +40,7 @@ export const WelcomeEmail = ({ baseUrl, displayName, username, password, customT
       preview={
         customTemplate
           ? templatePreview(customTemplate, usableTemplateVariables)
-          : 'You have been invited to a new Immich instance.'
+          : 'You have been invited to a new Amarcord instance.'
       }
     >
       {customTemplate && (
@@ -65,9 +65,9 @@ export const WelcomeEmail = ({ baseUrl, displayName, username, password, customT
 };
 
 WelcomeEmail.PreviewProps = {
-  baseUrl: 'https://demo.immich.app/auth/login',
+  baseUrl: 'https://app.amarcord.cloud/auth/login',
   displayName: 'Alan Turing',
-  username: 'alanturing@immich.app',
+  username: 'alanturing@amarcord.cloud',
   password: 'mysuperpassword',
 } as WelcomeEmailProps;
 

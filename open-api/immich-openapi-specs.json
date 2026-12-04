@@ -18603,8 +18603,8 @@
     }
   },
   "info": {
-    "title": "Immich",
-    "description": "Immich API",
+    "title": "Amarcord",
+    "description": "Amarcord API, based on Immich",
     "version": "3.4.2",
     "contact": {}
   },

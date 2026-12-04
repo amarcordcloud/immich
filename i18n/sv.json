@@ -277,7 +277,7 @@
     "note_cannot_be_changed_later": "OBS: Detta kan inte ändras i efterhand!",
     "notification_email_from_address": "Avsändaradress",
     "notification_email_from_address_description": "Avsändarens e-postadress, exempelvis \"Amarcord Photo Server <noreply@example.com>\". Använd en adress som du har rätt att skicka e-post från.",
-    "notification_email_host_description": "E-postserverns värdnamn (t.ex. smtp.immich.app)",
+    "notification_email_host_description": "E-postserverns värdnamn (t.ex. smtp.example.com)",
     "notification_email_ignore_certificate_errors": "Ignorera certifikatfel",
     "notification_email_ignore_certificate_errors_description": "Ignorera valideringsfel för TLS-certifikat (rekommenderas inte)",
     "notification_email_password_description": "Lösenord som används vid autentisering mot e-postservern",

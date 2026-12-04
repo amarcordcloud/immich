@@ -1,5 +1,6 @@
 <script lang="ts">
   import ServerAboutItem from '#lib/components/ServerAboutItem.svelte';
+  import UpstreamAttribution from '#lib/components/shared-components/UpstreamAttribution.svelte';
   import { locale } from '#lib/stores/preferences.store.ts';
   import { type ServerAboutResponseDto, type ServerVersionHistoryResponseDto } from '@immich/sdk';
   import { Alert, Label, Modal, ModalBody } from '@immich/ui';
@@ -69,6 +70,10 @@
           versionHref={info.buildImageUrl}
         />
       {/if}
+
+      <div class="col-span-full">
+        <UpstreamAttribution />
+      </div>
 
       <div class="col-span-full">
         <Label size="small" color="primary" for="version-history">{$t('version_history')}</Label>

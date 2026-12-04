@@ -79,6 +79,11 @@ export enum OpenQueryParam {
 
 export const maximumLengthSearchPeople = 100;
 
+export const SUPPORT_EMAIL = 'hello@amarcord.cloud';
+// AGPL v3 section 13: users of the app must be offered the source code of this modified version
+export const SOURCE_CODE_URL = 'https://amarcord.cloud/opensource';
+export const UPSTREAM_PROJECT_URL = 'https://immich.app';
+
 // time to load the map before displaying the loading spinner
 export const timeToLoadTheMap: number = 100;
 

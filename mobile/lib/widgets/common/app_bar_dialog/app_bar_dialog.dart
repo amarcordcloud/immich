@@ -199,19 +199,9 @@ class ImmichAppBarDialog extends HookConsumerWidget {
             InkWell(
               onTap: () {
                 ContextHelper(context).pop();
-                unawaited(launchUrl(Uri.parse('https://docs.immich.app'), mode: LaunchMode.externalApplication));
+                unawaited(launchUrl(Uri.parse(kSourceCodeUrl), mode: LaunchMode.externalApplication));
               },
-              child: Text(context.t.documentation, style: context.textTheme.bodySmall),
-            ),
-            const SizedBox(width: 20, child: Text("•", textAlign: TextAlign.center)),
-            InkWell(
-              onTap: () {
-                ContextHelper(context).pop();
-                unawaited(
-                  launchUrl(Uri.parse('https://github.com/immich-app/immich'), mode: LaunchMode.externalApplication),
-                );
-              },
-              child: Text(context.t.profile_drawer_github, style: context.textTheme.bodySmall),
+              child: Text(context.t.source, style: context.textTheme.bodySmall),
             ),
             const SizedBox(width: 20, child: Text("•", textAlign: TextAlign.center)),
             InkWell(
@@ -229,6 +219,7 @@ class ImmichAppBarDialog extends HookConsumerWidget {
                     child: ImmichLogo(size: 40),
                   ),
                   applicationVersion: packageInfo.version,
+                  applicationLegalese: kUpstreamAttribution,
                 );
               },
               child: Text(context.t.licenses, style: context.textTheme.bodySmall),

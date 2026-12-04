@@ -77,7 +77,7 @@ export const AlbumUpdateEmail = ({
 };
 
 AlbumUpdateEmail.PreviewProps = {
-  baseUrl: 'https://demo.immich.app',
+  baseUrl: 'https://app.amarcord.cloud',
   albumName: 'Trip to Europe',
   albumId: 'b63f6dae-e1c9-401b-9a85-9dbbf5612539',
   recipientName: 'Alan Turing',

@@ -11,7 +11,7 @@
   import { getAdminConfigQuery, updateAdminConfigMutation } from '#lib/queries/config-admin.query.ts';
   import { Route } from '#lib/route.ts';
   import { getStorageTemplateOptions, type SystemConfigTemplateStorageOptionDto } from '@immich/sdk';
-  import { Code, Heading, IconButton, Link, Text, modalManager } from '@immich/ui';
+  import { Code, Heading, IconButton, Text, modalManager } from '@immich/ui';
   import { mdiInformationOutline } from '@mdi/js';
   import handlebar from 'handlebars';
   import { cloneDeep } from 'lodash-es';
@@ -264,21 +264,7 @@
 
 <section class="mt-2 dark:text-immich-dark-fg">
   {#if !minified}
-    <div in:fade={{ duration }} class="mx-4 flex flex-col gap-4 py-4">
-      <p class="text-sm dark:text-immich-dark-fg">
-        <FormatMessage key="admin.storage_template_more_details">
-          {#snippet children({ tag, message })}
-            {#if tag === 'template-link'}
-              <Link href="https://docs.immich.app/administration/storage-template">{message}</Link>
-            {:else if tag === 'implications-link'}
-              <Link href="https://docs.immich.app/administration/backup-and-restore#asset-types-and-storage-locations">
-                {message}
-              </Link>
-            {/if}
-          {/snippet}
-        </FormatMessage>
-      </p>
-    </div>
+    <div in:fade={{ duration }} class="mx-4 flex flex-col gap-4 py-4"></div>
   {/if}
 
   {#await getTemplateOptions() then}

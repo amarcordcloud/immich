@@ -277,7 +277,7 @@
     "note_cannot_be_changed_later": "FIGYELEM: ezt később nem lehet megváltoztatni!",
     "notification_email_from_address": "Feladó cím",
     "notification_email_from_address_description": "A küldő e-mail-címe, például: „Amarcord Fotószerver <noreply@example.com>”. Ügyelj arra, hogy olyan címet adj meg, amelyről engedélyezett a küldés.",
-    "notification_email_host_description": "Az e-mail-szerver címe (pl. smtp.immich.app)",
+    "notification_email_host_description": "Az e-mail-szerver címe (pl. smtp.example.com)",
     "notification_email_ignore_certificate_errors": "Tanúsítvány hibák figyelmen kívül hagyása",
     "notification_email_ignore_certificate_errors_description": "TLS tanúsítvány érvényességi hibák figyelmen kívül hagyása (nem ajánlott)",
     "notification_email_password_description": "Az e-mail-szerverrel való hitelesítéshez használt jelszó",

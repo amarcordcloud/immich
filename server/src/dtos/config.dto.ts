@@ -761,7 +761,8 @@ export const defaults = Object.freeze<SystemConfig>({
     },
   },
   newVersionCheck: {
-    enabled: true,
+    // upstream release announcements are not relevant to this distribution
+    enabled: false,
     channel: ReleaseChannel.Stable,
   },
   nightlyTasks: {
