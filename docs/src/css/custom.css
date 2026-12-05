@@ -8,12 +8,17 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: 'GoogleSans';
-  src: url('/fonts/GoogleSans/GoogleSans.ttf') format('truetype-variations');
-  font-weight: 410 900;
+  font-family: 'Figtree';
+  src: url('/fonts/Figtree/Figtree.ttf') format('truetype-variations');
+  font-weight: 300 900;
   font-style: normal;
-  ascent-override: 106.25%;
-  size-adjust: 106.25%;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/Figtree/Figtree-Italic.ttf') format('truetype-variations');
+  font-weight: 300 900;
+  font-style: italic;
 }
 
 @font-face {
@@ -37,15 +42,14 @@ img {
 
 /* You can override the default Infima variables here. */
 :root {
-  font-family: 'GoogleSans', sans-serif;
-  letter-spacing: 0.1px;
-  --ifm-color-primary: #4250af;
-  --ifm-color-primary-dark: #4250af;
-  --ifm-color-primary-darker: #4250af;
-  --ifm-color-primary-darkest: #4250af;
-  --ifm-color-primary-light: #4250af;
-  --ifm-color-primary-lighter: #4250af;
-  --ifm-color-primary-lightest: #4250af;
+  font-family: 'Figtree', sans-serif;
+  --ifm-color-primary: #4181ed;
+  --ifm-color-primary-dark: #4181ed;
+  --ifm-color-primary-darker: #4181ed;
+  --ifm-color-primary-darkest: #4181ed;
+  --ifm-color-primary-light: #4181ed;
+  --ifm-color-primary-lighter: #4181ed;
+  --ifm-color-primary-lightest: #4181ed;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
@@ -55,19 +59,19 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'GoogleSans', sans-serif;
-  letter-spacing: 0.1px;
+  font-family: 'Figtree', sans-serif;
+  font-weight: 600;
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #adcbfa;
-  --ifm-color-primary-dark: #85b2f8;
-  --ifm-color-primary-darker: #71a5f6;
-  --ifm-color-primary-darkest: #357ff3;
-  --ifm-color-primary-light: #d5e4fc;
-  --ifm-color-primary-lighter: #e9f1fe;
-  --ifm-color-primary-lightest: #ffffff;
+  --ifm-color-primary: #4181ed;
+  --ifm-color-primary-dark: #4181ed;
+  --ifm-color-primary-darker: #4181ed;
+  --ifm-color-primary-darkest: #4181ed;
+  --ifm-color-primary-light: #4181ed;
+  --ifm-color-primary-lighter: #4181ed;
+  --ifm-color-primary-lightest: #4181ed;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
   --ifm-navbar-background-color: #0c0c0c;
   --ifm-footer-background-color: #0c0c0c;
@@ -119,7 +123,7 @@ code {
 .buy-button {
   padding: 8px 14px;
   border: 1px solid transparent;
-  font-family: 'GoogleSans', sans-serif;
+  font-family: 'Figtree', sans-serif;
   font-weight: 500;
   cursor: pointer;
   box-shadow: 0 0 5px 2px rgba(181, 206, 254, 0.4);

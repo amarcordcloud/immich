@@ -720,7 +720,7 @@
 
   /* Handle on hover */
   .horizontal-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #adcbfa;
+    background: #4181ed;
     border-radius: 16px;
   }
 </style>

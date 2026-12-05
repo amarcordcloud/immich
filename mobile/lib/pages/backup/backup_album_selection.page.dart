@@ -384,14 +384,10 @@ class _SelectedAlbumNameChips extends ConsumerWidget {
               child: Chip(
                 label: Text(
                   album.name,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: context.isDarkTheme ? Colors.black : Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: const TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold),
                 ),
                 backgroundColor: context.primaryColor,
-                deleteIconColor: context.isDarkTheme ? Colors.black : Colors.white,
+                deleteIconColor: Colors.white,
                 deleteIcon: const Icon(Icons.cancel_rounded, size: 15),
                 onDeleted: () => unawaited(removeSelection()),
               ),

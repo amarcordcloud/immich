@@ -28,14 +28,14 @@ ThemeData getThemeData({required ColorScheme colorScheme, required Locale locale
     snackBarTheme: SnackBarThemeData(
       contentTextStyle: TextStyle(
         fontFamily: _getFontFamilyFromLocale(locale),
-        color: colorScheme.primary,
-        fontWeight: FontWeight.bold,
+        color: colorScheme.onSurface,
+        fontWeight: FontWeight.w600,
       ),
       backgroundColor: colorScheme.surfaceContainerHighest,
     ),
     appBarTheme: AppBarTheme(
       titleTextStyle: TextStyle(
-        color: colorScheme.primary,
+        color: colorScheme.onSurface,
         fontFamily: _getFontFamilyFromLocale(locale),
         fontWeight: FontWeight.w600,
         fontSize: 18,
@@ -53,12 +53,12 @@ ThemeData getThemeData({required ColorScheme colorScheme, required Locale locale
       titleSmall: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600),
       titleMedium: TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600),
       titleLarge: TextStyle(fontSize: 26.0, fontWeight: FontWeight.w600),
+      headlineLarge: TextStyle(fontWeight: FontWeight.w600),
+      headlineMedium: TextStyle(fontWeight: FontWeight.w600),
+      headlineSmall: TextStyle(fontWeight: FontWeight.w600),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: colorScheme.primary,
-        foregroundColor: isDark ? Colors.black87 : Colors.white,
-      ),
+      style: ElevatedButton.styleFrom(backgroundColor: colorScheme.primary, foregroundColor: colorScheme.onPrimary),
     ),
     chipTheme: const ChipThemeData(side: BorderSide.none),
     sliderTheme: const SliderThemeData(
@@ -157,5 +157,5 @@ String? _getFontFamilyFromLocale(Locale locale) {
     // Let Flutter use the default font
     return null;
   }
-  return 'GoogleSans';
+  return 'Figtree';
 }

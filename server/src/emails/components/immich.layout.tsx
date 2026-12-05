@@ -18,15 +18,15 @@ export const ImmichLayout = ({ children, preview }: ImmichLayoutProps) => (
           extend: {
             colors: {
               // Light Theme
-              'immich-primary': '#4250AF',
+              'immich-primary': '#4181ED',
               'immich-bg': 'white',
               'immich-fg': 'black',
               'immich-gray': '#F6F6F4',
               'immich-footer': '#6A737D',
             },
             fontFamily: {
-              sans: ['Overpass', 'sans-serif'],
-              mono: ['Overpass Mono', 'monospace'],
+              sans: ['Figtree', 'sans-serif'],
+              mono: ['monospace'],
             },
           },
         },
@@ -34,13 +34,13 @@ export const ImmichLayout = ({ children, preview }: ImmichLayoutProps) => (
     >
       <Head>
         <Font
-          fontFamily="Overpass"
+          fontFamily="Figtree"
           fallbackFontFamily="sans-serif"
           webFont={{
-            url: 'https://fonts.gstatic.com/s/overpass/v13/qFdH35WCmI96Ajtm81GrU9vyww.woff2',
+            url: 'https://amarcord.cloud/assets/fonts/figtree-v9-latin.woff2',
             format: 'woff2',
           }}
-          fontWeight={'100 900'}
+          fontWeight={'400 700'}
           fontStyle="normal"
         />
       </Head>

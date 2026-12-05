@@ -4,7 +4,7 @@ import { Button, ButtonProps, Text } from 'react-email';
 export const ImmichButton = ({ children, ...props }: ButtonProps) => (
   <Button
     {...props}
-    className="border bg-immich-primary rounded-full no-underline hover:no-underline text-white hover:text-gray-50 font-bold uppercase"
+    className="border bg-immich-primary rounded-full no-underline hover:no-underline text-white hover:text-gray-50 font-semibold uppercase"
   >
     <Text className="my-3 mx-8">{children}</Text>
   </Button>

@@ -10,10 +10,10 @@ module.exports = {
     extend: {
       colors: {
         // Light Theme
-        'immich-primary': '#4250af',
+        'immich-primary': '#4181ed',
 
         // Dark Theme
-        'immich-dark-primary': '#adcbfa',
+        'immich-dark-primary': '#4181ed',
       },
     },
   },

@@ -19,13 +19,16 @@
 }
 
 @theme {
-  --font-sans: 'GoogleSans', sans-serif;
+  --font-sans: 'Figtree', sans-serif;
   --font-mono: 'GoogleSansCode', monospace;
+
+  --color-brand-blue: #4181ed;
+  --color-brand-yellow: #f3b73f;
 
   --color-logo-red: #fa2921;
   --color-logo-pink: #ed79b5;
-  --color-logo-yellow: #ffb400;
-  --color-logo-blue: #1e83f7;
+  --color-logo-yellow: #f3b73f;
+  --color-logo-blue: #4181ed;
   --color-logo-green: #18c249;
 
   --spacing-18: 4.5rem;
@@ -88,13 +91,13 @@
 @layer base {
   :root {
     /* light */
-    --immich-primary: 66 80 175;
+    --immich-primary: 65 129 237;
     --immich-bg: 255 255 255;
     --immich-fg: 0 0 0;
 
     /* dark */
-    --immich-dark-primary: 172 203 250;
-    --immich-dark-bg: 10 10 10;
+    --immich-dark-primary: 65 129 237;
+    --immich-dark-bg: 0 0 0;
     --immich-dark-fg: 229 231 235;
     --immich-dark-gray: 33 33 33;
   }
@@ -107,12 +110,17 @@
 
 @layer utilities {
   @font-face {
-    font-family: 'GoogleSans';
-    src: url('./lib/assets/fonts/GoogleSans/GoogleSans.ttf') format('truetype-variations');
-    font-weight: 410 900;
+    font-family: 'Figtree';
+    src: url('./lib/assets/fonts/Figtree/Figtree.ttf') format('truetype-variations');
+    font-weight: 300 900;
     font-style: normal;
-    ascent-override: 106.25%;
-    size-adjust: 106.25%;
+  }
+
+  @font-face {
+    font-family: 'Figtree';
+    src: url('./lib/assets/fonts/Figtree/Figtree-Italic.ttf') format('truetype-variations');
+    font-weight: 300 900;
+    font-style: italic;
   }
 
   @font-face {
@@ -124,7 +132,6 @@
 
   :root {
     font-family: var(--font-sans);
-    letter-spacing: 0.1px;
 
     /* Used by layouts to ensure proper spacing between navbar and content */
     --navbar-height: calc(4.5rem + 4px);
@@ -198,4 +205,56 @@
   .maplibregl-popup-content {
     @apply bg-subtle rounded-lg;
   }
+}
+
+/* Amarcord brand colours (see brand guidelines, section 02) */
+@layer base {
+  :root,
+  .light {
+    --immich-ui-primary-50: oklch(0.97 0.014 260);
+    --immich-ui-primary-100: oklch(0.935 0.032 260);
+    --immich-ui-primary-200: oklch(0.87 0.065 260);
+    --immich-ui-primary-300: oklch(0.79 0.105 260);
+    --immich-ui-primary-400: oklch(0.71 0.145 260);
+    --immich-ui-primary-500: #4181ed;
+    --immich-ui-primary-600: oklch(0.535 0.165 260);
+    --immich-ui-primary-700: oklch(0.45 0.14 260);
+    --immich-ui-primary-800: oklch(0.365 0.11 260);
+    --immich-ui-primary-900: oklch(0.285 0.085 260);
+    --immich-ui-primary-950: oklch(0.215 0.06 260);
+  }
+
+  .dark {
+    --immich-ui-primary-950: oklch(0.97 0.014 260);
+    --immich-ui-primary-900: oklch(0.935 0.032 260);
+    --immich-ui-primary-800: oklch(0.87 0.065 260);
+    --immich-ui-primary-700: oklch(0.79 0.105 260);
+    --immich-ui-primary-600: oklch(0.71 0.145 260);
+    --immich-ui-primary-500: #4181ed;
+    --immich-ui-primary-400: oklch(0.535 0.165 260);
+    --immich-ui-primary-300: oklch(0.45 0.14 260);
+    --immich-ui-primary-200: oklch(0.365 0.11 260);
+    --immich-ui-primary-100: oklch(0.285 0.085 260);
+    --immich-ui-primary-50: oklch(0.215 0.06 260);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-yellow);
+    color: #000;
+  }
+}
+
+/* White text on blue buttons, in light and dark mode */
+.bg-primary.text-light,
+.bg-primary .text-light {
+  color: #fff;
 }
