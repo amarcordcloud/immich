@@ -71,3 +71,6 @@ lib/generated/
 
 # Flutter widget previews cache
 .widget_preview/
+
+# Local --dart-define overrides
+.env.local

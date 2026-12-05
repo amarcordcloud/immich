@@ -177,7 +177,8 @@ run = "bash ./scripts/checkout_ios.sh"
 [tasks.start]
 alias = "start"
 description = "Start flutter app"
-run = "flutter run"
+# Local overrides for --dart-define values live in the git-ignored .env.local
+run = "flutter run $(test -f .env.local && echo --dart-define-from-file=.env.local)"
 
 # Internal tasks
 [tasks."i18n:loader"]
