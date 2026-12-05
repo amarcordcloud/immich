@@ -93,13 +93,6 @@ class ImmichAppBarDialog extends HookConsumerWidget {
       );
     }
 
-    ListTile buildAdministrationButton() {
-      return buildActionButton(Icons.admin_panel_settings_outlined, context.t.administration, () {
-        ContextHelper(context).pop();
-        unawaited(launchUrl(Uri.parse(kAccountUrl), mode: LaunchMode.externalApplication));
-      });
-    }
-
     ListTile buildFreeUpSpaceButton() {
       return buildActionButton(
         Icons.cleaning_services_outlined,
@@ -289,7 +282,6 @@ class ImmichAppBarDialog extends HookConsumerWidget {
                 buildAppLogButton(),
                 buildFreeUpSpaceButton(),
                 buildSettingButton(),
-                buildAdministrationButton(),
                 buildSignOutButton(),
                 buildFooter(),
               ],
