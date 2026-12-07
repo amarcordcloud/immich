@@ -283,7 +283,7 @@ class ImmichAppState extends ConsumerState<ImmichApp> with WidgetsBindingObserve
       overrides: [localeProvider.overrideWithValue(context.locale)],
       child: MaterialApp.router(
         title: 'Amarcord',
-        debugShowCheckedModeBanner: true,
+        debugShowCheckedModeBanner: false,
         scaffoldMessengerKey: scaffoldMessengerKey,
         localizationsDelegates: [...context.localizationDelegates, ...fallbackLocalizationDelegates],
         supportedLocales: context.supportedLocales,

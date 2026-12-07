@@ -51,7 +51,7 @@ class BootstrapErrorWidget extends StatelessWidget {
       child: Builder(
         builder: (lCtx) => MaterialApp(
           title: 'Amarcord',
-          debugShowCheckedModeBanner: true,
+          debugShowCheckedModeBanner: false,
           localizationsDelegates: [...lCtx.localizationDelegates, ...fallbackLocalizationDelegates],
           supportedLocales: lCtx.supportedLocales,
           locale: lCtx.locale,
