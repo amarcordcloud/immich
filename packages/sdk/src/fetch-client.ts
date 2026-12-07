@@ -63,8 +63,6 @@ export type AdminConfigDatabaseBackupDto = {
     keepLastAmount: number;
 };
 export type AdminConfigBackupsDto = {
-    /** Whether the backups feature is enabled */
-    beta?: boolean;
     database: AdminConfigDatabaseBackupDto;
 };
 export type AdminConfigFFmpegRealtimeDto = {
@@ -480,10 +478,6 @@ export type SetMaintenanceModeDto = {
     action: MaintenanceAction;
     /** Restore backup filename */
     restoreBackupFilename?: string;
-    /** Rollback repository ID */
-    rollbackRepositoryId?: string;
-    /** Rollback snapshot ID */
-    rollbackSnapshotId?: string;
 };
 export type MaintenanceDetectInstallStorageFolderDto = {
     /** Number of files in the folder */
@@ -509,8 +503,6 @@ export type MaintenanceStatusResponseDto = {
     action: MaintenanceAction;
     active: boolean;
     error?: string;
-    /** FUTO Backups job ID */
-    futoBackupsJobId?: string;
     progress?: number;
     task?: string;
 };
@@ -8275,8 +8267,7 @@ export enum MaintenanceAction {
     Start = "start",
     End = "end",
     SelectDatabaseRestore = "select_database_restore",
-    RestoreDatabase = "restore_database",
-    Rollback = "rollback"
+    RestoreDatabase = "restore_database"
 }
 export enum StorageFolder {
     EncodedVideo = "encoded-video",

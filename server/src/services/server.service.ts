@@ -96,7 +96,7 @@ export class ServerService extends BaseService {
       facialRecognition: isFacialRecognitionEnabled(machineLearning),
       duplicateDetection: isDuplicateDetectionEnabled(machineLearning),
       map: map.enabled,
-      // FUTO Backups are not offered
+      // always false, kept because clients require the field
       backups: false,
       reverseGeocoding: reverseGeocoding.enabled,
       importFaces: metadata.faces.import,

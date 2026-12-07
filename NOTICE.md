@@ -10,7 +10,8 @@ Modified by Amarcord Cloud s.r.l. starting in 2026, from Immich v3.4.2. The main
 
 - Amarcord name, logos and icons in the web app, mobile app and emails.
 - Upstream support, documentation, community, store and download links removed or replaced.
-- Product key purchase, FUTO Backups and new-version announcements disabled.
+- Product key purchase and new-version announcements disabled.
+- FUTO Backups removed.
 - Server configuration, account and storage quota behaviour adapted to the Amarcord service.
 
 The exact changes, with their dates, are in the Git history.

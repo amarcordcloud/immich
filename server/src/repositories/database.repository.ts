@@ -291,6 +291,7 @@ export class DatabaseRepository {
       functions: { ignoreExtra: false },
       parameters: { ignoreExtra: true },
       extensions: { ignoreExtra: true },
+      // tables left behind by the removed FUTO Backups module
       ignorePrefixes: ['futo_backups_'],
     });
 

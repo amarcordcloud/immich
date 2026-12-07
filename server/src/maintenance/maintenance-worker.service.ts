@@ -1,12 +1,9 @@
-import { YuccaService } from '@futo-org/backups-orchestrator-api';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { ModuleRef } from '@nestjs/core';
 import { parseCookie } from 'cookie';
 import { NextFunction, Request, Response } from 'express';
 import { jwtVerify } from 'jose';
 import { readFileSync } from 'node:fs';
 import { IncomingHttpHeaders } from 'node:http';
-import { basename } from 'node:path';
 import { serverVersion } from 'src/constants.js';
 import { StorageCore } from 'src/cores/storage.core.js';
 import {
@@ -57,7 +54,6 @@ export class MaintenanceWorkerService {
     private processRepository: ProcessRepository,
     private databaseRepository: DatabaseRepository,
     private databaseBackupService: DatabaseBackupService,
-    private moduleRef: ModuleRef,
   ) {
     this.logger.setContext(this.constructor.name);
   }
@@ -84,13 +80,6 @@ export class MaintenanceWorkerService {
     this.maintenanceWebsocketRepository.setStatusUpdateFn((status) => (this.#status = status));
 
     await this.logSecret();
-
-    this.moduleRef.get(YuccaService, { strict: false }).setDatabaseHooks({
-      tagName: 'yucca.v1.immichBackupFileName',
-      dump: (signal) => this.databaseBackupService.createDatabaseBackup('', signal),
-      cleanup: () => this.databaseBackupService.cleanupDatabaseBackups(),
-      restore: (fileName) => this.databaseBackupService.restoreDatabaseBackup(basename(fileName)),
-    });
 
     if (state.action) {
       void this.runAction(state.action);
@@ -270,9 +259,6 @@ export class MaintenanceWorkerService {
       case MaintenanceAction.RestoreDatabase: {
         return this.runRestoreDatabase(action);
       }
-      case MaintenanceAction.Rollback: {
-        return this.runRollback(action);
-      }
     }
   }
 
@@ -329,67 +315,6 @@ export class MaintenanceWorkerService {
     await this.setAction({
       action: MaintenanceAction.End,
     });
-  }
-
-  private async runRollback(action: SetMaintenanceModeDto) {
-    const isLock = await this.databaseRepository.tryLock(DatabaseLock.MaintenanceOperation);
-    if (!isLock) {
-      return;
-    }
-
-    this.logger.log(`Running maintenance action ${action.action}`);
-
-    await this.systemMetadataRepository.set(SystemMetadataKey.MaintenanceMode, {
-      isMaintenanceMode: true,
-      secret: this.secret,
-      action: {
-        action: MaintenanceAction.Start,
-      },
-    });
-
-    try {
-      if (!action.rollbackRepositoryId || !action.rollbackSnapshotId) {
-        throw new Error("Expected rollbackRepositoryId and rollbackSnapshotId but they're missing!");
-      }
-
-      await this.rollback(action.rollbackRepositoryId, action.rollbackSnapshotId);
-    } catch (error) {
-      this.logger.error(`Encountered error running action: ${error}`);
-      this.setStatus({
-        active: true,
-        action: action.action,
-        task: 'error',
-        error: String(error),
-        futoBackupsJobId: this.#status.futoBackupsJobId,
-      });
-    }
-  }
-
-  private async rollback(repositoryId: string, snapshotId: string): Promise<void> {
-    this.setStatus({
-      active: true,
-      action: MaintenanceAction.Rollback,
-    });
-
-    const futoBackups = this.moduleRef.get(YuccaService, { strict: false });
-    const { jobId, task, immichBackupFileName } = await futoBackups.restoreSnapshotInplace(repositoryId, snapshotId);
-
-    this.setStatus({
-      active: true,
-      action: MaintenanceAction.Rollback,
-      futoBackupsJobId: jobId,
-    });
-
-    await task;
-
-    if (!immichBackupFileName) {
-      return this.setAction({
-        action: MaintenanceAction.SelectDatabaseRestore,
-      });
-    }
-
-    const backupFileName = basename(immichBackupFileName);
-    await this.restoreBackup(backupFileName);
   }
 
   private async endMaintenance(): Promise<void> {
