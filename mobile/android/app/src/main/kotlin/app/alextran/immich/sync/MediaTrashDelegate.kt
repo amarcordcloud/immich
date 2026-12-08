@@ -1,4 +1,4 @@
-package app.alextran.immich.sync
+package cloud.amarcord.app.sync
 
 import android.app.Activity
 import android.content.ContentResolver

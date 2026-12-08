@@ -1,4 +1,4 @@
-package app.alextran.immich.core
+package cloud.amarcord.app.core
 
 import androidx.annotation.CallSuper
 import io.flutter.embedding.engine.plugins.FlutterPlugin

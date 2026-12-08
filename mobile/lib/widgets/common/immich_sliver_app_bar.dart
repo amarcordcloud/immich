@@ -90,7 +90,7 @@ class _ImmichLogoWithText extends StatelessWidget {
     opacity: IconTheme.of(context).opacity ?? 1,
     duration: kThemeChangeDuration,
     child: SvgPicture.asset(
-      context.isDarkTheme ? 'assets/immich-logo-inline-dark.svg' : 'assets/immich-logo-inline-light.svg',
+      context.isDarkTheme ? 'assets/amarcord-logo-inline-dark.svg' : 'assets/amarcord-logo-inline-light.svg',
       height: 40,
     ),
   );

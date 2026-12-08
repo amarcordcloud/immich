@@ -1,4 +1,4 @@
-package app.alextran.immich.images
+package cloud.amarcord.app.images
 
 object ThumbHash {
   init {

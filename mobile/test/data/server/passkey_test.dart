@@ -11,7 +11,7 @@ void main() {
   test('startRegistration decodes the Map<String, Object> answer through the generated client', () async {
     const options = {
       'challenge': 'challenge',
-      'rp': {'name': 'Immich', 'id': 'my.immich.app'},
+      'rp': {'name': 'Immich', 'id': 'app.amarcord.cloud'},
       'timeout': 60000,
     };
     final apiClient = ApiClient(basePath: 'https://demo.immich.app/api')

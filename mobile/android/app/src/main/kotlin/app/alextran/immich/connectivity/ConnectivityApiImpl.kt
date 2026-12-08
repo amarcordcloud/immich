@@ -1,4 +1,4 @@
-package app.alextran.immich.connectivity
+package cloud.amarcord.app.connectivity
 
 import android.content.Context
 import android.net.ConnectivityManager

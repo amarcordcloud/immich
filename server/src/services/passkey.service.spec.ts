@@ -139,7 +139,7 @@ describe.skip(PasskeyService.name, () => {
       );
 
       expect(mocks.webAuthn.generateRegistrationOptions).toHaveBeenCalledWith(
-        expect.objectContaining({ rpID: 'my.immich.app' }),
+        expect.objectContaining({ rpID: 'app.amarcord.cloud' }),
       );
     });
 
@@ -323,11 +323,11 @@ describe.skip(PasskeyService.name, () => {
       expect(mocks.webAuthn.verifyRegistrationResponse).toHaveBeenCalledWith(
         expect.objectContaining({
           expectedOrigin: [
-            'https://my.immich.app',
+            'https://app.amarcord.cloud',
             'android:apk-key-hash:hsXEVd-vSYWSOo81rbMdDJ4LlX1_lMLSr2okOKqWACA',
             'android:apk-key-hash:WiLBg0dUBfVJxOufsmwuk6PvnFdmFQp684yNP-UVzNY',
           ],
-          expectedRPID: 'my.immich.app',
+          expectedRPID: 'app.amarcord.cloud',
         }),
       );
     });

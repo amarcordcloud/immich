@@ -11,19 +11,22 @@
 //     IMMICH_GROUP_ID = group.com.customuniqueid.immich
 
 // Apple Developer Team ID used for automatically provisioning signing credentials
-IMMICH_TEAM_ID = 2W7AC6T8T5
+IMMICH_TEAM_ID = 2834Z5926R
 
 // Root bundle identifier for the Release configuration.
 // Extension suffixes (`.ShareExtension`/`.Widget`) will be appended
-IMMICH_BUNDLE_ID_PROD = app.alextran.immich
+IMMICH_BUNDLE_ID_PROD = cloud.amarcord.app
 
 // Root bundle identifier for the Debug and Profile configurations.
 // Build scheme suffixes (`.debug`/`.profile`) will be appended
-IMMICH_BUNDLE_ID_DEV = app.futo.immich
+IMMICH_BUNDLE_ID_DEV = cloud.amarcord.app.dev
 
 // Root App Group identifier.
 // Build scheme suffixes (`.debug`/`.profile`) will be appended
-IMMICH_GROUP_ID = group.app.immich.share
+IMMICH_GROUP_ID = group.cloud.amarcord.app.share
+
+// Host used for universal links and passkeys. Must match the host of the SERVER_URL dart-define.
+AMARCORD_SERVER_HOST = app.amarcord.cloud
 
 // Optional per-developer configuration override
 #include? "Signing.local.xcconfig"

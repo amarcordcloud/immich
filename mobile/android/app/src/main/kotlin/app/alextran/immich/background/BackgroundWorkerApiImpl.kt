@@ -1,4 +1,4 @@
-package app.alextran.immich.background
+package cloud.amarcord.app.background
 
 import android.content.Context
 import android.provider.MediaStore

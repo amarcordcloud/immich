@@ -1,4 +1,4 @@
-package app.alextran.immich
+package cloud.amarcord.app
 
 import android.content.Context
 import com.bumptech.glide.GlideBuilder

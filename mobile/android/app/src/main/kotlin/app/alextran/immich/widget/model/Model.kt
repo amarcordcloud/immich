@@ -1,4 +1,4 @@
-package app.alextran.immich.widget.model
+package cloud.amarcord.app.widget.model
 
 import android.graphics.Bitmap
 import androidx.datastore.preferences.core.*
@@ -80,5 +80,5 @@ fun imageFilename(id: String): String {
 }
 
 fun assetDeeplink(asset: Asset): String {
-  return "immich://asset?id=${asset.id}"
+  return "amarcord://asset?id=${asset.id}"
 }

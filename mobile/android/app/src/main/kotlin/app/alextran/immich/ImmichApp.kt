@@ -1,10 +1,10 @@
-package app.alextran.immich
+package cloud.amarcord.app
 
 import android.app.Application
 import android.os.Handler
 import android.os.Looper
-import app.alextran.immich.background.BackgroundEngineLock
-import app.alextran.immich.background.BackgroundWorkerApiImpl
+import cloud.amarcord.app.background.BackgroundEngineLock
+import cloud.amarcord.app.background.BackgroundWorkerApiImpl
 
 class ImmichApp : Application() {
   override fun onCreate() {

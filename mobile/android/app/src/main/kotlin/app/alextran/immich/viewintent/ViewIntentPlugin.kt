@@ -1,4 +1,4 @@
-package app.alextran.immich.viewintent
+package cloud.amarcord.app.viewintent
 
 import android.app.Activity
 import android.content.Context

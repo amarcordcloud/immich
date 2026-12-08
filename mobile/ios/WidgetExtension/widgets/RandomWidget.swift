@@ -142,7 +142,7 @@ struct ImmichRandomProvider: AppIntentTimelineProvider {
 }
 
 struct ImmichRandomWidget: Widget {
-  let kind: String = "com.immich.widget.random"
+  let kind: String = "cloud.amarcord.app.widget.random"
 
   var body: some WidgetConfiguration {
     AppIntentConfiguration(

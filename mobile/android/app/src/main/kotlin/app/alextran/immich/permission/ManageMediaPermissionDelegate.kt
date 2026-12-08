@@ -1,4 +1,4 @@
-package app.alextran.immich.permission
+package cloud.amarcord.app.permission
 
 import android.content.Context
 import android.content.Intent

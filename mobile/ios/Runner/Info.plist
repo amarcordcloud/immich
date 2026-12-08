@@ -6,8 +6,8 @@
     <string>$(CUSTOM_GROUP_ID)</string>
     <key>BGTaskSchedulerPermittedIdentifiers</key>
     <array>
-      <string>app.alextran.immich.background.refreshUpload</string>
-      <string>app.alextran.immich.background.processingUpload</string>
+      <string>cloud.amarcord.app.background.refreshUpload</string>
+      <string>cloud.amarcord.app.background.processingUpload</string>
     </array>
     <key>CADisableMinimumFrameDurationOnPhone</key>
     <true />
@@ -100,7 +100,7 @@
         <string>Deep Link</string>
         <key>CFBundleURLSchemes</key>
         <array>
-          <string>immich</string>
+          <string>amarcord</string>
         </array>
       </dict>
     </array>

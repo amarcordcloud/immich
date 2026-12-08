@@ -700,12 +700,12 @@ describe(AuthService.name, () => {
   describe('getMobileRedirect', () => {
     it('should pass along the query params', () => {
       expect(sut.getMobileRedirect('https://immich.app?code=123&state=456')).toEqual(
-        'app.immich:///oauth-callback?code=123&state=456',
+        'app.amarcord:///oauth-callback?code=123&state=456',
       );
     });
 
     it('should work if called without query params', () => {
-      expect(sut.getMobileRedirect('https://immich.app')).toEqual('app.immich:///oauth-callback?');
+      expect(sut.getMobileRedirect('https://immich.app')).toEqual('app.amarcord:///oauth-callback?');
     });
   });
 
@@ -872,9 +872,9 @@ describe(AuthService.name, () => {
     });
 
     for (const url of [
-      'app.immich:/oauth-callback?code=abc123',
-      'app.immich://oauth-callback?code=abc123',
-      'app.immich:///oauth-callback?code=abc123',
+      'app.amarcord:/oauth-callback?code=abc123',
+      'app.amarcord://oauth-callback?code=abc123',
+      'app.amarcord:///oauth-callback?code=abc123',
     ]) {
       it(`should use the mobile redirect override for a url of ${url}`, async () => {
         mocks.systemMetadata.get.mockResolvedValue(systemConfigStub.oauthWithMobileOverride);

@@ -3,11 +3,11 @@ import 'package:immich_mobile/services/api.service.dart';
 import 'package:logging/logging.dart';
 import 'package:openapi/api.dart';
 
-// Redirect URL = app.immich:///oauth-callback
+// Redirect URL = app.amarcord:///oauth-callback
 
 class OAuthService {
   final ApiService _apiService;
-  final callbackUrlScheme = 'app.immich';
+  final callbackUrlScheme = 'app.amarcord';
   final log = Logger('OAuthService');
   OAuthService(this._apiService);
 
@@ -36,8 +36,8 @@ class OAuthService {
 
     log.info('Received OAuth callback');
 
-    if (result.startsWith('app.immich:/oauth-callback')) {
-      result = result.replaceAll('app.immich:/oauth-callback', 'app.immich:///oauth-callback');
+    if (result.startsWith('app.amarcord:/oauth-callback')) {
+      result = result.replaceAll('app.amarcord:/oauth-callback', 'app.amarcord:///oauth-callback');
     }
 
     return await _apiService.oAuthApi.finishOAuth(

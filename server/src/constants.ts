@@ -60,7 +60,9 @@ export const serverVersion = new SemVer(version);
 export const citiesFile = 'cities500.txt';
 export const reverseGeocodeMaxDistance = 25_000;
 
-export const MOBILE_REDIRECT = 'app.immich:///oauth-callback';
+export const SERVER_URL = process.env.SERVER_URL || 'https://app.amarcord.cloud';
+
+export const MOBILE_REDIRECT = 'app.amarcord:///oauth-callback';
 export const LOGIN_URL = '/auth/login?autoLaunch=0';
 
 export const excludePaths = ['/.well-known/immich', '/.well-known/webauthn', '/custom.css', '/favicon.ico'];

@@ -1,8 +1,8 @@
-package app.alextran.immich.background
+package cloud.amarcord.app.background
 
 import android.content.Context
 import android.util.Log
-import app.alextran.immich.core.ImmichPlugin
+import cloud.amarcord.app.core.ImmichPlugin
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import java.util.concurrent.atomic.AtomicInteger
 

@@ -1,4 +1,4 @@
-package app.alextran.immich
+package cloud.amarcord.app
 
 import java.nio.ByteBuffer
 

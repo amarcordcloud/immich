@@ -40,8 +40,8 @@ const String kWidgetCustomHeaders = "widget_custom_headers";
 // these are used to force a widget refresh
 // (iOSName, androidFQDN)
 const List<(String, String)> kWidgetNames = [
-  ('com.immich.widget.random', 'app.alextran.immich.widget.RandomReceiver'),
-  ('com.immich.widget.memory', 'app.alextran.immich.widget.MemoryReceiver'),
+  ('cloud.amarcord.app.widget.random', 'cloud.amarcord.app.widget.RandomReceiver'),
+  ('cloud.amarcord.app.widget.memory', 'cloud.amarcord.app.widget.MemoryReceiver'),
 ];
 
 const int kMinMonthsToEnableScrubberSnap = 12;

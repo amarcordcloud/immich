@@ -197,10 +197,10 @@ class ImmichAppState extends ConsumerState<ImmichApp> with WidgetsBindingObserve
     final isColdStart = currentRouteName == null || currentRouteName == SplashScreenRoute.name;
 
     PageRouteInfo? route;
-    if (deepLink.uri.scheme == "immich") {
+    if (deepLink.uri.scheme == "amarcord") {
       route = await deepLinkHandler.handleScheme(deepLink, ref);
-    } else if (deepLink.uri.host == "my.immich.app") {
-      route = await deepLinkHandler.handleMyImmichApp(deepLink, ref);
+    } else if (deepLink.uri.host == Uri.parse(kServerUrl).host) {
+      route = await deepLinkHandler.handleServerLink(deepLink, ref);
     } else {
       return DeepLink.path(deepLink.path);
     }

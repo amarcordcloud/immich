@@ -13,15 +13,17 @@
 # Uncomment the line if you want fastlane to automatically update itself
 # update_fastlane
 
+require 'uri'
+
 default_platform(:ios)
 
 platform :ios do
   # Constants
-  TEAM_ID = "2W7AC6T8T5"
-  CODE_SIGN_IDENTITY = "Apple Distribution: FUTO Holdings, Inc. (#{TEAM_ID})"
-  BASE_BUNDLE_ID = "app.alextran.immich"
-  DEV_BUNDLE_ID  = "tech.futo.immich.testflight"
-  DEV_GROUP_ID   = "group.app.immich.share.testflight"
+  TEAM_ID = "2834Z5926R"
+  CODE_SIGN_IDENTITY = "Apple Distribution: Amarcord Cloud S.r.l. (#{TEAM_ID})"
+  BASE_BUNDLE_ID = "cloud.amarcord.app"
+  DEV_BUNDLE_ID  = "cloud.amarcord.app.testflight"
+  DEV_GROUP_ID   = "group.cloud.amarcord.app.share.testflight"
 
   # Helper method to get App Store Connect API key
   def get_api_key
@@ -41,10 +43,17 @@ platform :ios do
     sh("mise trust ../../mise.toml")
   end
   
+  # Overrides the associated domain from Signing.xcconfig when SERVER_URL is set
+  def server_host_xcarg
+    url = ENV["SERVER_URL"].to_s
+    url.empty? ? "" : " AMARCORD_SERVER_HOST='#{URI.parse(url).host}'"
+  end
+
   # Helper method to assemble xcargs with optional CUSTOM_GROUP_ID override
   def build_xcargs(group_id: nil)
     args = "-skipMacroValidation CODE_SIGN_IDENTITY='#{CODE_SIGN_IDENTITY}' CODE_SIGN_STYLE=Manual"
     args += " CUSTOM_GROUP_ID='#{group_id}'" if group_id
+    args += server_host_xcarg
     args
   end
 
@@ -246,7 +255,7 @@ end
       configuration: "Release",
       export_method: "app-store",
       skip_package_ipa: false,
-      xcargs: "-skipMacroValidation -allowProvisioningUpdates",
+      xcargs: "-skipMacroValidation -allowProvisioningUpdates#{server_host_xcarg}",
       export_options: {
         method: "app-store",
         signingStyle: "automatic",

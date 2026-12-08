@@ -1,4 +1,4 @@
-package app.alextran.immich.widget
+package cloud.amarcord.app.widget
 
 import android.content.Context
 import android.content.Intent
@@ -17,8 +17,8 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import app.alextran.immich.R
-import app.alextran.immich.widget.model.*
+import cloud.amarcord.app.R
+import cloud.amarcord.app.widget.model.*
 import java.io.File
 
 class PhotoWidget : GlanceAppWidget() {
@@ -49,7 +49,7 @@ class PhotoWidget : GlanceAppWidget() {
           .fillMaxSize()
           .background(GlanceTheme.colors.background)
           .clickable {
-            val intent = Intent(Intent.ACTION_VIEW, deeplinkURL ?: "immich://".toUri())
+            val intent = Intent(Intent.ACTION_VIEW, deeplinkURL ?: "amarcord://".toUri())
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             context.startActivity(intent)
           }

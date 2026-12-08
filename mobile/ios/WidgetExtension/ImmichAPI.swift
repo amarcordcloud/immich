@@ -22,10 +22,10 @@ extension WidgetError: LocalizedError {
   public var errorDescription: String? {
     switch self {
     case .noLogin:
-      return "Login to Immich"
+      return "Login to Amarcord"
 
     case .fetchFailed:
-      return "Unable to connect to Immich"
+      return "Unable to connect to Amarcord"
 
     case .albumNotFound:
       return "Album not found"
@@ -48,7 +48,7 @@ struct Asset: Codable {
   let type: AssetType
 
   var deepLink: URL? {
-    return URL(string: "immich://asset?id=\(id)")
+    return URL(string: "amarcord://asset?id=\(id)")
   }
 }
 

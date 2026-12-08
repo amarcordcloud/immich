@@ -159,7 +159,7 @@ struct ImmichMemoryProvider: AppIntentTimelineProvider {
 }
 
 struct ImmichMemoryWidget: Widget {
-  let kind: String = "com.immich.widget.memory"
+  let kind: String = "cloud.amarcord.app.widget.memory"
 
   var body: some WidgetConfiguration {
     AppIntentConfiguration(
