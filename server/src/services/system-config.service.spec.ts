@@ -139,8 +139,8 @@ const updatedConfig = Object.freeze<SystemConfig>({
   },
   map: {
     enabled: true,
-    lightStyle: 'https://tiles.immich.cloud/v1/style/light.json',
-    darkStyle: 'https://tiles.immich.cloud/v1/style/dark.json',
+    lightStyle: 'https://tiles.amarcord.cloud/v1/styles/light.json',
+    darkStyle: 'https://tiles.amarcord.cloud/v1/styles/dark.json',
   },
   nightlyTasks: {
     startTime: '00:00',

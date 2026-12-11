@@ -31,15 +31,15 @@ final Map<String, Map<String, Object?>> openApiPatches = {
   'PublicConfigDto': {
     'map': PublicConfigMapDto(
       enabled: true,
-      lightStyle: 'https://tiles.immich.cloud/v1/style/light.json',
-      darkStyle: 'https://tiles.immich.cloud/v1/style/dark.json',
+      lightStyle: 'https://tiles.amarcord.cloud/v1/styles/light.json',
+      darkStyle: 'https://tiles.amarcord.cloud/v1/styles/dark.json',
     ).toJson(),
     'ffmpeg': PublicConfigFFmpegDto(realtime: PublicConfigFFmpegRealtimeDto(enabled: false)).toJson(),
     'passkey': {'enabled': false},
   },
   'ServerConfigDto': {
-    'mapLightStyleUrl': 'https://tiles.immich.cloud/v1/style/light.json',
-    'mapDarkStyleUrl': 'https://tiles.immich.cloud/v1/style/dark.json',
+    'mapLightStyleUrl': 'https://tiles.amarcord.cloud/v1/styles/light.json',
+    'mapDarkStyleUrl': 'https://tiles.amarcord.cloud/v1/styles/dark.json',
     'minFaces': 3,
   },
   'UserResponseDto': {'profileChangedAt': _now},

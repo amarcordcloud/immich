@@ -169,8 +169,8 @@ describe(ServerService.name, () => {
         isOnboarded: false,
         externalDomain: '',
         publicUsers: true,
-        mapDarkStyleUrl: 'https://tiles.immich.cloud/v1/style/dark.json',
-        mapLightStyleUrl: 'https://tiles.immich.cloud/v1/style/light.json',
+        mapDarkStyleUrl: 'https://tiles.amarcord.cloud/v1/styles/dark.json',
+        mapLightStyleUrl: 'https://tiles.amarcord.cloud/v1/styles/light.json',
         maintenanceMode: false,
         minFaces: 3,
       });
