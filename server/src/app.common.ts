@@ -78,6 +78,10 @@ export async function configureExpress(
           if (pathname.startsWith(`/_app/immutable`) && res.statusCode === 200) {
             res.setHeader('cache-control', 'public,max-age=31536000,immutable');
           }
+          // no file extension, so sirv can't infer the type Apple expects
+          if (pathname === '/.well-known/apple-app-site-association') {
+            res.setHeader('content-type', 'application/json');
+          }
         },
       }),
     );

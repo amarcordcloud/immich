@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2834Z5926R.cloud.amarcord.app"],
+        "components": [{ "/": "/photos/*" }, { "/": "/albums/*" }, { "/": "/people/*" }]
+      }
+    ]
+  },
+  "webcredentials": { "apps": ["2834Z5926R.cloud.amarcord.app"] }
+}
