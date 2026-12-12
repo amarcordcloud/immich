@@ -1,5 +1,5 @@
 app_identifier "cloud.amarcord.app" # The bundle identifier of your app
-apple_id "admin@amarcord.cloud" # Your Apple email address
+apple_id "enrico@amarcord.cloud" # Your Apple email address
 
 
 # For more information about the Appfile, see:
