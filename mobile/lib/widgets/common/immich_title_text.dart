@@ -12,7 +12,7 @@ class ImmichTitleText extends StatelessWidget {
       image: AssetImage(context.isDarkTheme ? 'assets/amarcord-text-dark.png' : 'assets/amarcord-text-light.png'),
       width: fontSize * 4,
       filterQuality: FilterQuality.high,
-      color: context.primaryColor,
+      color: context.isDarkTheme ? Colors.white : context.primaryColor,
     );
   }
 }
