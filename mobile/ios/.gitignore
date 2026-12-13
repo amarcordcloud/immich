@@ -38,3 +38,7 @@ Signing.local.xcconfig
 fastlane/report.xml
 Gemfile.lock
 certs/
+
+# Amarcord local signing/build files
+*.mobileprovision
+build.sh

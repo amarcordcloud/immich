@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Amarcord server** is a modified fork of [Immich](https://github.com/immich-app/immich), licensed under the [AGPL v3](LICENSE) (see [NOTICE.md](NOTICE.md)). It is not affiliated with or endorsed by the Immich project or FUTO. Source code for users of the service: <https://amarcord.cloud/opensource>
+
 <p align="center"> 
   <br/>
   <a href="https://opensource.org/license/agpl-v3"><img src="https://img.shields.io/badge/License-AGPL_v3-blue.svg?color=3F51B5&style=for-the-badge&label=License&logoColor=000000&labelColor=ececec" alt="License: AGPLv3"></a>
