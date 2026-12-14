@@ -146,6 +146,8 @@
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
         <data android:scheme="app.amarcord" android:pathPrefix="/oauth-callback" />
+        <data android:scheme="app.amarcord" android:pathPrefix="/close" />
+        <data android:scheme="app.amarcord" android:pathPrefix="/account-deleted" />
       </intent-filter>
     </activity>
     <!-- Don't delete the meta-data below.

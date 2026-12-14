@@ -171,6 +171,9 @@
   "city": "Хот",
   "clear": "Цэвэрлэх",
   "clear_all": "Бүгдийг цэвэрлэх",
+  "danger_zone": "Аюултай бүс",
+  "delete_account": "Бүртгэл устгах",
+  "delete_account_subtitle": "Бүртгэл болон зургуудаа бүрмөсөн устгах",
   "empty_trash": "Хогийн сав хоослох",
   "errors": {
     "unable_to_empty_trash": "Хогийн савыг хоослож чадсангүй",

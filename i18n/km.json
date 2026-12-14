@@ -97,5 +97,8 @@
     "image_settings": "ការកំណត់របស់រូបភាព",
     "image_settings_description": "កំណត់គុណភាព និងកម្រិតភាពច្បាស់នៃរូបភាពដែលបានបង្កើត"
   },
+  "danger_zone": "តំបន់គ្រោះថ្នាក់",
+  "delete_account": "លុបគណនី",
+  "delete_account_subtitle": "លុបគណនី និងរូបថតរបស់អ្នកជាអចិន្ត្រៃយ៍",
   "login_with_amarcord_account": "ចូលដោយប្រើគណនី Amarcord"
 }

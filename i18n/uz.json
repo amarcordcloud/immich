@@ -11,5 +11,8 @@
   "activity": "Harakatlar",
   "add": "Qoʻshish",
   "add_a_description": "Tavsif kiriting",
+  "danger_zone": "Xavfli hudud",
+  "delete_account": "Hisobni o'chirish",
+  "delete_account_subtitle": "Hisobingiz va rasmlaringizni butunlay o'chirib tashlang",
   "login_with_amarcord_account": "Amarcord hisobi bilan kirish"
 }

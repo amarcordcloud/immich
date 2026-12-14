@@ -168,6 +168,9 @@
     "machine_learning_facial_recognition_description": "Şəkillərdəki üzləri aşkarla, tanı və qruplaşdır",
     "machine_learning_facial_recognition_model": "Üz tanıma modeli"
   },
+  "danger_zone": "Təhlükəli zona",
+  "delete_account": "Hesabı sil",
+  "delete_account_subtitle": "Hesabınızı və şəkillərinizi həmişəlik silin",
   "discord": "Discord",
   "login_with_amarcord_account": "Amarcord hesabı ilə daxil olun",
   "timeline": "Zaman şkalası"

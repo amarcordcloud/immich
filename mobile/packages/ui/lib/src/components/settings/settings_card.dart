@@ -2,12 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:immich_ui/extensions/build_context_extensions.dart';
 
 class SettingsCard extends StatelessWidget {
-  const SettingsCard({super.key, required this.icon, required this.title, required this.subtitle, required this.onTap});
+  const SettingsCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.color,
+  });
 
   final IconData icon;
   final String title;
   final String subtitle;
   final Function() onTap;
+
+  /// Color of the icon and the title, also used to tint the card; the primary color and the default card color when null.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +26,7 @@ class SettingsCard extends StatelessWidget {
       child: Card(
         elevation: 0,
         clipBehavior: Clip.antiAlias,
-        color: context.colorScheme.surfaceContainer,
+        color: color == null ? context.colorScheme.surfaceContainer : color!.withAlpha(context.isDarkTheme ? 40 : 25),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
         margin: const EdgeInsets.symmetric(vertical: 4.0),
         child: ListTile(
@@ -27,9 +37,9 @@ class SettingsCard extends StatelessWidget {
               color: context.isDarkTheme ? Colors.black26 : Colors.white.withAlpha(100),
             ),
             padding: const EdgeInsets.all(16.0),
-            child: Icon(icon, color: context.primaryColor),
+            child: Icon(icon, color: color ?? context.primaryColor),
           ),
-          title: Text(title, style: context.textTheme.titleMedium!.copyWith(color: context.primaryColor)),
+          title: Text(title, style: context.textTheme.titleMedium!.copyWith(color: color ?? context.primaryColor)),
           subtitle: Text(subtitle, style: context.textTheme.bodyMedium),
           onTap: onTap,
         ),

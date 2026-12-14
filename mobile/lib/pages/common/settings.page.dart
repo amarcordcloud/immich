@@ -11,6 +11,7 @@ import 'package:immich_mobile/widgets/settings/advanced_settings.dart';
 import 'package:immich_mobile/widgets/settings/asset_list_settings/asset_list_settings.dart';
 import 'package:immich_mobile/widgets/settings/asset_viewer_settings/asset_viewer_settings.dart';
 import 'package:immich_mobile/widgets/settings/backup_settings/backup_settings.dart';
+import 'package:immich_mobile/widgets/settings/delete_account_tile.dart';
 import 'package:immich_mobile/widgets/settings/beta_sync_settings/sync_status_and_actions.dart';
 import 'package:immich_mobile/widgets/settings/free_up_space_settings.dart';
 import 'package:immich_mobile/widgets/settings/language_settings.dart';
@@ -99,7 +100,7 @@ class _MobileLayout extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final List<Widget> settings = SettingSection.visible(ref)
-        .expand(
+        .expand<Widget>(
           (setting) => setting == SettingSection.beta
               ? [
                   SettingsCard(
@@ -127,6 +128,9 @@ class _MobileLayout extends ConsumerWidget {
         onTap: () => context.pushRoute(const WhatsNewRoute()),
       ),
     );
+    if (ref.watch(authProvider).isAuthenticated) {
+      settings.add(const DeleteAccountTile());
+    }
     return ListView(padding: const EdgeInsets.only(top: 10.0, bottom: 60), children: [...settings]);
   }
 }
@@ -163,6 +167,10 @@ class _TabletLayout extends HookConsumerWidget {
                   onTap: () => context.pushRoute(const WhatsNewRoute()),
                 ),
               ),
+              if (ref.watch(authProvider).isAuthenticated) ...const [
+                SliverToBoxAdapter(child: SizedBox(height: 8)),
+                SliverToBoxAdapter(child: DeleteAccountTile(compact: true)),
+              ],
             ],
           ),
         ),

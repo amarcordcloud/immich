@@ -1,6 +1,7 @@
 <script lang="ts">
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
-  import { Field, Input } from '@immich/ui';
+  import { PUBLIC_ACCOUNT_URL } from '$app/env/public';
+  import { Button, Field, Input } from '@immich/ui';
   import { cloneDeep } from 'lodash-es';
   import { t } from 'svelte-i18n';
   import { fade } from 'svelte/transition';
@@ -27,6 +28,12 @@
         <Field label={$t('storage_label')} disabled>
           <Input value={editedUser.storageLabel || ''} />
         </Field>
+
+        <div>
+          <Button color="danger" variant="outline" href="{PUBLIC_ACCOUNT_URL}/delete">
+            {$t('delete_account')}
+          </Button>
+        </div>
       </div>
     </form>
   </div>

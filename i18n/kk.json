@@ -21,6 +21,9 @@
   "admin": {
     "create_job": "Жұмысты бастау"
   },
+  "danger_zone": "Қауіпті аймақ",
+  "delete_account": "Тіркелгіні жою",
+  "delete_account_subtitle": "Тіркелгіңізді және фотоларыңызды біржола жою",
   "login_with_amarcord_account": "Amarcord тіркелгісімен кіру",
   "zoom_image": "суретті үлкейту"
 }
