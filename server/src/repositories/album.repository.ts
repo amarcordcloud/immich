@@ -64,6 +64,28 @@ export class AlbumRepository {
       .executeTakeFirst();
   }
 
+  /** One direct lookup of an asset in an album (no search, no paging): who owns the asset and the album. */
+  getAlbumAsset(albumId: string, assetId: string) {
+    return this.db
+      .selectFrom('album_asset')
+      .innerJoin('album', 'album.id', 'album_asset.albumId')
+      .innerJoin('asset', 'asset.id', 'album_asset.assetId')
+      .innerJoin('album_user as owner', (join) =>
+        join.onRef('owner.albumId', '=', 'album.id').on('owner.role', '=', AlbumUserRole.Owner),
+      )
+      .where('album_asset.albumId', '=', albumId)
+      .where('album_asset.assetId', '=', assetId)
+      .where('album.deletedAt', 'is', null)
+      .where('asset.deletedAt', 'is', null)
+      .select([
+        'album_asset.albumId as albumId',
+        'album_asset.assetId as assetId',
+        'asset.ownerId as assetOwnerId',
+        'owner.userId as albumOwnerId',
+      ])
+      .executeTakeFirst();
+  }
+
   @GenerateSql({ params: [DummyValue.UUID, DummyValue.UUID] })
   getByAssetId(ownerId: string, assetId: string) {
     return this.db

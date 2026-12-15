@@ -1,4 +1,4 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { BulkIdErrorReason } from 'src/dtos/asset-ids.response.dto.js';
 import { AlbumUserRole, AssetOrder, UserMetadataKey } from 'src/enum.js';
 import { AlbumService } from 'src/services/album.service.js';
@@ -1496,4 +1496,119 @@ describe(AlbumService.name, () => {
 
   //   await expect(sut.removeAssets(auth, albumId, { ids: ['1'] })).rejects.toBeInstanceOf(ForbiddenException);
   // });
+
+  describe('getAlbumAsset', () => {
+    it('should return who owns the asset and the album, for a user who can read the album', async () => {
+      const asset = AssetFactory.create();
+      const album = AlbumFactory.create();
+      const { user } = album.albumUsers.find(({ role }) => role === AlbumUserRole.Owner)!;
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set([album.id]));
+      const albumAsset = { albumId: album.id, assetId: asset.id, assetOwnerId: newUuid(), albumOwnerId: user.id };
+      mocks.album.getAlbumAsset.mockResolvedValue(albumAsset);
+
+      await expect(sut.getAlbumAsset(AuthFactory.create(user), album.id, asset.id)).resolves.toEqual(albumAsset);
+
+      expect(mocks.album.getAlbumAsset).toHaveBeenCalledWith(album.id, asset.id);
+    });
+
+    it('should be not found when the asset is not in the album', async () => {
+      const album = AlbumFactory.create();
+      const { user } = album.albumUsers.find(({ role }) => role === AlbumUserRole.Owner)!;
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set([album.id]));
+      mocks.album.getAlbumAsset.mockResolvedValue(void 0);
+
+      await expect(sut.getAlbumAsset(AuthFactory.create(user), album.id, newUuid())).rejects.toBeInstanceOf(
+        NotFoundException,
+      );
+    });
+
+    it('should not look at the album of someone who has no access to it', async () => {
+      const album = AlbumFactory.create();
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set());
+      mocks.access.album.checkSharedAlbumAccess.mockResolvedValue(new Set());
+
+      await expect(sut.getAlbumAsset(AuthFactory.create(), album.id, newUuid())).rejects.toBeInstanceOf(
+        BadRequestException,
+      );
+
+      expect(mocks.album.getAlbumAsset).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('removeAssetsAsAdmin', () => {
+    it('should remove the assets from the album and tell every member', async () => {
+      const asset = AssetFactory.create();
+      const album = AlbumFactory.from().albumUser({ userId: newUuid(), role: AlbumUserRole.Viewer }).build();
+      mocks.album.getById.mockResolvedValue(getForAlbum(album));
+      mocks.album.getAssetIds.mockResolvedValue(new Set([asset.id]));
+
+      await expect(sut.removeAssetsAsAdmin(album.id, { ids: [asset.id] })).resolves.toEqual([
+        { id: asset.id, success: true },
+      ]);
+
+      expect(mocks.album.removeAssetIds).toHaveBeenCalledWith(album.id, [asset.id]);
+      expect(mocks.event.emit).toHaveBeenCalledWith('AlbumUpdate', {
+        id: album.id,
+        userIds: album.albumUsers.map(({ user }) => user.id),
+        recipientIds: [],
+      });
+    });
+
+    it('should report the assets that are not in the album, and leave them alone', async () => {
+      const inAlbum = AssetFactory.create();
+      const notInAlbum = AssetFactory.create();
+      const album = AlbumFactory.create();
+      mocks.album.getById.mockResolvedValue(getForAlbum(album));
+      mocks.album.getAssetIds.mockResolvedValue(new Set([inAlbum.id]));
+
+      await expect(sut.removeAssetsAsAdmin(album.id, { ids: [inAlbum.id, notInAlbum.id] })).resolves.toEqual([
+        { id: inAlbum.id, success: true },
+        { id: notInAlbum.id, success: false, error: BulkIdErrorReason.NOT_FOUND },
+      ]);
+
+      expect(mocks.album.removeAssetIds).toHaveBeenCalledWith(album.id, [inAlbum.id]);
+    });
+
+    it('should do nothing when none of the assets is in the album', async () => {
+      const album = AlbumFactory.create();
+      mocks.album.getById.mockResolvedValue(getForAlbum(album));
+      mocks.album.getAssetIds.mockResolvedValue(new Set());
+
+      await sut.removeAssetsAsAdmin(album.id, { ids: [newUuid()] });
+
+      expect(mocks.album.updateThumbnails).not.toHaveBeenCalled();
+      expect(mocks.event.emit).not.toHaveBeenCalled();
+    });
+
+    it('should refresh the thumbnails when the cover of the album is removed', async () => {
+      const asset = AssetFactory.create();
+      const album = AlbumFactory.create();
+      mocks.album.getById.mockResolvedValue({ ...getForAlbum(album), albumThumbnailAssetId: asset.id });
+      mocks.album.getAssetIds.mockResolvedValue(new Set([asset.id]));
+
+      await sut.removeAssetsAsAdmin(album.id, { ids: [asset.id] });
+
+      expect(mocks.album.updateThumbnails).toHaveBeenCalled();
+    });
+
+    it('should be not found for an album that does not exist', async () => {
+      mocks.album.getById.mockResolvedValue(void 0);
+
+      await expect(sut.removeAssetsAsAdmin(newUuid(), { ids: [newUuid()] })).rejects.toBeInstanceOf(NotFoundException);
+
+      expect(mocks.album.removeAssetIds).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('removeUserFromOwnedAlbums', () => {
+    it('should remove the user from the albums of the owner and say how many', async () => {
+      const ownerId = newUuid();
+      const userId = newUuid();
+      mocks.albumUser.deleteFromOwnedAlbums.mockResolvedValue(2);
+
+      await expect(sut.removeUserFromOwnedAlbums(ownerId, userId)).resolves.toEqual({ count: 2 });
+
+      expect(mocks.albumUser.deleteFromOwnedAlbums).toHaveBeenCalledWith(ownerId, userId);
+    });
+  });
 });

@@ -1,6 +1,7 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import {
   AddUsersDto,
+  AlbumAssetResponseDto,
   AlbumResponseDto,
   AlbumStatisticsResponseDto,
   AlbumsAddAssetsDto,
@@ -8,6 +9,7 @@ import {
   CreateAlbumDto,
   GetAlbumsDto,
   MapAlbumDto,
+  RemoveUserFromAlbumsResponseDto,
   UpdateAlbumDto,
   UpdateAlbumUserDto,
   mapAlbum,
@@ -283,6 +285,56 @@ export class AlbumService extends BaseService {
     }
 
     return results;
+  }
+
+  /** Whether an asset is in an album the caller can read, and who owns both. */
+  async getAlbumAsset(auth: AuthDto, id: string, assetId: string): Promise<AlbumAssetResponseDto> {
+    await this.requireAccess({ auth, permission: Permission.AlbumRead, ids: [id] });
+
+    const albumAsset = await this.albumRepository.getAlbumAsset(id, assetId);
+    if (!albumAsset) {
+      throw new NotFoundException('Asset not found in album');
+    }
+
+    return albumAsset;
+  }
+
+  /** Administrative removal of assets from an album, without the per-user access checks. */
+  async removeAssetsAsAdmin(id: string, dto: BulkIdsDto): Promise<BulkIdResponseDto[]> {
+    const album = await this.albumRepository.getById(id);
+    if (!album) {
+      throw new NotFoundException('Album not found');
+    }
+
+    const present = await this.albumRepository.getAssetIds(id, dto.ids);
+    const results: BulkIdResponseDto[] = dto.ids.map((assetId) =>
+      present.has(assetId)
+        ? { id: assetId, success: true }
+        : { id: assetId, success: false, error: BulkIdErrorReason.NOT_FOUND },
+    );
+
+    await this.albumRepository.removeAssetIds(id, [...present]);
+
+    if (present.size > 0) {
+      if (album.albumThumbnailAssetId && present.has(album.albumThumbnailAssetId)) {
+        await this.albumRepository.updateThumbnails();
+      }
+
+      await this.eventRepository.emit('AlbumUpdate', {
+        id,
+        userIds: album.albumUsers.map(({ user }) => user.id),
+        recipientIds: [],
+      });
+    }
+
+    return results;
+  }
+
+  /** Administrative removal of a user from every album owned by another user. */
+  async removeUserFromOwnedAlbums(ownerId: string, userId: string): Promise<RemoveUserFromAlbumsResponseDto> {
+    const count = await this.albumUserRepository.deleteFromOwnedAlbums(ownerId, userId);
+    this.logger.log(`Removed user ${userId} from ${count} album(s) owned by ${ownerId}`);
+    return { count };
   }
 
   async addUsers(auth: AuthDto, id: string, { albumUsers }: AddUsersDto): Promise<AlbumResponseDto> {

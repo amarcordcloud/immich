@@ -1,4 +1,5 @@
 import { ActivityController } from 'src/controllers/activity.controller.js';
+import { AlbumAdminController } from 'src/controllers/album-admin.controller.js';
 import { AlbumController } from 'src/controllers/album.controller.js';
 import { ApiKeyController } from 'src/controllers/api-key.controller.js';
 import { AppController } from 'src/controllers/app.controller.js';
@@ -32,6 +33,7 @@ import { QueueController } from 'src/controllers/queue.controller.js';
 import { SearchController } from 'src/controllers/search.controller.js';
 import { ServerController } from 'src/controllers/server.controller.js';
 import { SessionController } from 'src/controllers/session.controller.js';
+import { SharedLinkAdminController } from 'src/controllers/shared-link-admin.controller.js';
 import { SharedLinkController } from 'src/controllers/shared-link.controller.js';
 import { StackController } from 'src/controllers/stack.controller.js';
 import { SyncController } from 'src/controllers/sync.controller.js';
@@ -49,6 +51,7 @@ import { WorkflowController } from 'src/controllers/workflow.controller.js';
 export const controllers = [
   ApiKeyController,
   ActivityController,
+  AlbumAdminController,
   AlbumController,
   AppController,
   AssetController,
@@ -81,6 +84,7 @@ export const controllers = [
   SearchController,
   ServerController,
   SessionController,
+  SharedLinkAdminController,
   SharedLinkController,
   StackController,
   SyncController,

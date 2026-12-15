@@ -19,6 +19,22 @@ const SharedLinkSearchSchema = z
   })
   .meta({ id: 'SharedLinkSearchDto' });
 
+const SharedLinkAdminQuerySchema = z
+  .object({
+    assetId: z.uuidv4().describe('Asset ID to look for in the shared link'),
+  })
+  .meta({ id: 'SharedLinkAdminQueryDto' });
+
+const SharedLinkAdminResponseSchema = z
+  .object({
+    id: z.uuidv4().describe('Shared link ID'),
+    userId: z.uuidv4().describe('ID of the user who owns the shared link'),
+    type: SharedLinkTypeSchema,
+    albumId: z.uuidv4().nullable().describe('Album ID (for album sharing)'),
+    containsAsset: z.boolean().describe('Whether the asset is reachable through the shared link'),
+  })
+  .meta({ id: 'SharedLinkAdminResponseDto' });
+
 const SharedLinkCreateSchema = z
   .object({
     type: SharedLinkTypeSchema,
@@ -95,6 +111,8 @@ const SharedLinkResponseSchema = z
   .describe('Shared link response')
   .meta({ id: 'SharedLinkResponseDto' });
 
+export class SharedLinkAdminQueryDto extends createZodDto(SharedLinkAdminQuerySchema) {}
+export class SharedLinkAdminResponseDto extends createZodDto(SharedLinkAdminResponseSchema) {}
 export class SharedLinkSearchDto extends createZodDto(SharedLinkSearchSchema) {}
 export class SharedLinkCreateDto extends createZodDto(SharedLinkCreateSchema) {}
 export class SharedLinkEditDto extends createZodDto(SharedLinkEditSchema) {}

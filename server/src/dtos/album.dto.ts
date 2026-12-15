@@ -203,7 +203,40 @@ const AlbumUserParamSchema = z.object({
     .meta(new HistoryBuilder().updated('v3', '"me" as a value is deprecated').getExtensions()),
 });
 
+const AlbumAssetParamSchema = z
+  .object({
+    id: z.uuidv4().describe('Album ID'),
+    assetId: z.uuidv4().describe('Asset ID'),
+  })
+  .meta({ id: 'AlbumAssetParamDto' });
+
+const AlbumAssetResponseSchema = z
+  .object({
+    albumId: z.uuidv4().describe('Album ID'),
+    assetId: z.uuidv4().describe('Asset ID'),
+    assetOwnerId: z.uuidv4().describe('ID of the user who owns the asset'),
+    albumOwnerId: z.uuidv4().describe('ID of the user who owns the album'),
+  })
+  .meta({ id: 'AlbumAssetResponseDto' });
+
+const AlbumOwnerUserParamSchema = z
+  .object({
+    id: z.uuidv4().describe('ID of the user who owns the albums'),
+    userId: z.uuidv4().describe('ID of the user to remove from those albums'),
+  })
+  .meta({ id: 'AlbumOwnerUserParamDto' });
+
+const RemoveUserFromAlbumsResponseSchema = z
+  .object({
+    count: z.int().describe('Number of albums the user was removed from'),
+  })
+  .meta({ id: 'RemoveUserFromAlbumsResponseDto' });
+
 export class AlbumUserParamDto extends createZodDto(AlbumUserParamSchema) {}
+export class AlbumAssetParamDto extends createZodDto(AlbumAssetParamSchema) {}
+export class AlbumAssetResponseDto extends createZodDto(AlbumAssetResponseSchema) {}
+export class AlbumOwnerUserParamDto extends createZodDto(AlbumOwnerUserParamSchema) {}
+export class RemoveUserFromAlbumsResponseDto extends createZodDto(RemoveUserFromAlbumsResponseSchema) {}
 export class AddUsersDto extends createZodDto(AddUsersSchema) {}
 export class AlbumUserCreateDto extends createZodDto(AlbumUserCreateSchema) {}
 export class CreateAlbumDto extends createZodDto(CreateAlbumSchema) {}

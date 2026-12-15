@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { AssetIdErrorReason } from 'src/dtos/asset-ids.response.dto.js';
 import { mapSharedLink } from 'src/dtos/shared-link.dto.js';
 import { SharedLinkType } from 'src/enum.js';
@@ -9,7 +9,7 @@ import { SharedLinkFactory } from 'test/factories/shared-link.factory.js';
 import { authStub } from 'test/fixtures/auth.stub.js';
 import { sharedLinkStub } from 'test/fixtures/shared-link.stub.js';
 import { getForSharedLink } from 'test/mappers.js';
-import { factory } from 'test/small.factory.js';
+import { factory, newUuid } from 'test/small.factory.js';
 import { ServiceMocks, newTestService } from 'test/utils.js';
 
 describe(SharedLinkService.name, () => {
@@ -407,6 +407,45 @@ describe(SharedLinkService.name, () => {
       });
 
       expect(mocks.sharedLink.get).toHaveBeenCalled();
+    });
+  });
+
+  describe('getAsAdmin', () => {
+    it('should tell who owns the link and whether the asset is reachable through it', async () => {
+      const link = { id: newUuid(), userId: newUuid(), type: SharedLinkType.Album, albumId: newUuid() };
+      const assetId = newUuid();
+      mocks.sharedLink.getBasic.mockResolvedValue(link);
+      mocks.sharedLink.containsAsset.mockResolvedValue(true);
+
+      await expect(sut.getAsAdmin(link.id, assetId)).resolves.toEqual({ ...link, containsAsset: true });
+
+      expect(mocks.sharedLink.containsAsset).toHaveBeenCalledWith(link.id, assetId);
+    });
+
+    it('should be not found for a link that does not exist', async () => {
+      mocks.sharedLink.getBasic.mockResolvedValue(void 0);
+
+      await expect(sut.getAsAdmin(newUuid(), newUuid())).rejects.toBeInstanceOf(NotFoundException);
+    });
+  });
+
+  describe('removeAsAdmin', () => {
+    it('should revoke the link whoever owns it', async () => {
+      const link = { id: newUuid(), userId: newUuid(), type: SharedLinkType.Individual, albumId: null };
+      mocks.sharedLink.getBasic.mockResolvedValue(link);
+      mocks.sharedLink.remove.mockResolvedValue();
+
+      await sut.removeAsAdmin(link.id);
+
+      expect(mocks.sharedLink.remove).toHaveBeenCalledWith(link.id);
+    });
+
+    it('should be not found for a link that does not exist', async () => {
+      mocks.sharedLink.getBasic.mockResolvedValue(void 0);
+
+      await expect(sut.removeAsAdmin(newUuid())).rejects.toBeInstanceOf(NotFoundException);
+
+      expect(mocks.sharedLink.remove).not.toHaveBeenCalled();
     });
   });
 });

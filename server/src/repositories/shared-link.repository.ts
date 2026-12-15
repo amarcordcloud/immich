@@ -222,6 +222,43 @@ export class SharedLinkRepository {
     return this.getSharedLinks(id);
   }
 
+  /** A shared link whoever owns it. */
+  getBasic(id: string) {
+    return this.db
+      .selectFrom('shared_link')
+      .select(['shared_link.id', 'shared_link.userId', 'shared_link.type', 'shared_link.albumId'])
+      .where('shared_link.id', '=', id)
+      .executeTakeFirst();
+  }
+
+  /** Whether the asset is reachable through the shared link: among its individual assets, or in its album. */
+  async containsAsset(id: string, assetId: string): Promise<boolean> {
+    const row = await this.db
+      .selectFrom('shared_link')
+      .select((eb) =>
+        eb
+          .or([
+            eb.exists(
+              eb
+                .selectFrom('shared_link_asset')
+                .whereRef('shared_link_asset.sharedLinkId', '=', 'shared_link.id')
+                .where('shared_link_asset.assetId', '=', assetId),
+            ),
+            eb.exists(
+              eb
+                .selectFrom('album_asset')
+                .whereRef('album_asset.albumId', '=', 'shared_link.albumId')
+                .where('album_asset.assetId', '=', assetId),
+            ),
+          ])
+          .as('containsAsset'),
+      )
+      .where('shared_link.id', '=', id)
+      .executeTakeFirst();
+
+    return !!row?.containsAsset;
+  }
+
   async remove(id: string): Promise<void> {
     await this.db.deleteFrom('shared_link').where('shared_link.id', '=', id).execute();
   }

@@ -1,10 +1,17 @@
-import { BadRequestException, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { PostgresError } from 'postgres';
 import { SharedLink } from 'src/database.js';
 import { AssetIdErrorReason, AssetIdsResponseDto } from 'src/dtos/asset-ids.response.dto.js';
 import { AssetIdsDto } from 'src/dtos/asset.dto.js';
 import { AuthDto } from 'src/dtos/auth.dto.js';
 import {
+  SharedLinkAdminResponseDto,
   SharedLinkCreateDto,
   SharedLinkEditDto,
   SharedLinkLoginDto,
@@ -142,6 +149,27 @@ export class SharedLinkService extends BaseService {
   async remove(auth: AuthDto, id: string): Promise<void> {
     const sharedLink = await this.findOrFail(auth.user.id, id);
     await this.sharedLinkRepository.remove(sharedLink.id);
+  }
+
+  /** Administrative lookup of a shared link, whoever owns it, and whether it gives access to an asset. */
+  async getAsAdmin(id: string, assetId: string): Promise<SharedLinkAdminResponseDto> {
+    const sharedLink = await this.sharedLinkRepository.getBasic(id);
+    if (!sharedLink) {
+      throw new NotFoundException('Shared link not found');
+    }
+
+    return { ...sharedLink, containsAsset: await this.sharedLinkRepository.containsAsset(id, assetId) };
+  }
+
+  /** Administrative revocation of a shared link, whoever owns it. */
+  async removeAsAdmin(id: string): Promise<void> {
+    const sharedLink = await this.sharedLinkRepository.getBasic(id);
+    if (!sharedLink) {
+      throw new NotFoundException('Shared link not found');
+    }
+
+    await this.sharedLinkRepository.remove(id);
+    this.logger.log(`Revoked shared link ${id} of user ${sharedLink.userId}`);
   }
 
   // TODO: replace `userId` with permissions and access control checks

@@ -38,4 +38,29 @@ export class AlbumUserRepository {
   async delete({ userId, albumId }: AlbumPermissionId): Promise<void> {
     await this.db.deleteFrom('album_user').where('userId', '=', userId).where('albumId', '=', albumId).execute();
   }
+
+  /**
+  Removes a user from every album owned by another user (only direct sharing: albums owned by anyone else are not touched).
+  
+  @returns The number of albums the user was removed from.
+  */
+  async deleteFromOwnedAlbums(ownerId: string, userId: string): Promise<number> {
+    const deleted = await this.db
+      .deleteFrom('album_user')
+      .where('album_user.userId', '=', userId)
+      .where('album_user.role', '!=', AlbumUserRole.Owner)
+      .where((eb) =>
+        eb.exists(
+          eb
+            .selectFrom('album_user as owner')
+            .whereRef('owner.albumId', '=', 'album_user.albumId')
+            .where('owner.userId', '=', ownerId)
+            .where('owner.role', '=', AlbumUserRole.Owner),
+        ),
+      )
+      .returning('album_user.albumId')
+      .execute();
+
+    return deleted.length;
+  }
 }

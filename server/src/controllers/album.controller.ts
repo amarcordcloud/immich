@@ -3,6 +3,8 @@ import { ApiTags } from '@nestjs/swagger';
 import { Endpoint, HistoryBuilder } from 'src/decorators.js';
 import {
   AddUsersDto,
+  AlbumAssetParamDto,
+  AlbumAssetResponseDto,
   AlbumResponseDto,
   AlbumStatisticsResponseDto,
   AlbumUserParamDto,
@@ -149,6 +151,18 @@ export class AlbumController {
     @Param() { id }: UUIDParamDto,
   ): Promise<BulkIdResponseDto[]> {
     return this.service.removeAssets(auth, id, dto);
+  }
+
+  @Get(':id/assets/:assetId')
+  @Authenticated({ permission: Permission.AlbumRead })
+  @Endpoint({
+    summary: 'Retrieve an asset of an album',
+    description:
+      'Check that an asset is in an album the user can access, and get who owns the asset and the album. Not found if the asset is not in the album.',
+    history: new HistoryBuilder().added('v3.5.0'),
+  })
+  getAlbumAsset(@Auth() auth: AuthDto, @Param() { id, assetId }: AlbumAssetParamDto): Promise<AlbumAssetResponseDto> {
+    return this.service.getAlbumAsset(auth, id, assetId);
   }
 
   @Put(':id/users')
