@@ -16,6 +16,19 @@ enum UserReportReason {
   final String value;
 }
 
+/// Reasons accepted by the proxy for an asset report.
+enum AssetReportReason {
+  sexualContentInvolvingMinor('SexualContentInvolvingMinor'),
+  intimateImageWithoutConsent('IntimateImageWithoutConsent'),
+  violenceHateOrTerrorism('ViolenceHateOrTerrorism'),
+  showsMeWithoutConsent('ShowsMeWithoutConsent'),
+  copyrightOrOtherRights('CopyrightOrOtherRights'),
+  other('Other');
+
+  const AssetReportReason(this.value);
+  final String value;
+}
+
 class ModerationException implements Exception {
   const ModerationException(this.statusCode, this.message);
   final int statusCode;
@@ -62,6 +75,24 @@ class ModerationService {
     'reason': reason.value,
     if (reasonText != null && reasonText.trim().isNotEmpty) 'reasonText': reasonText.trim(),
   });
+
+  /// Reports an asset seen through an album (`albumId`) or a shared link (`sharedLinkId`): exactly one of the two.
+  Future<void> reportAsset(
+    String assetId,
+    AssetReportReason reason, {
+    String? albumId,
+    String? sharedLinkId,
+    String? reasonText,
+  }) {
+    assert((albumId == null) != (sharedLinkId == null), 'Provide either albumId or sharedLinkId');
+    return _post('/reports/assets', {
+      'assetId': assetId,
+      if (albumId != null) 'albumId': albumId,
+      if (sharedLinkId != null) 'sharedLinkId': sharedLinkId,
+      'reason': reason.value,
+      if (reasonText != null && reasonText.trim().isNotEmpty) 'reasonText': reasonText.trim(),
+    });
+  }
 }
 
 final moderationServiceProvider = Provider((ref) => ModerationService());

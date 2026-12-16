@@ -26,6 +26,7 @@ import 'package:immich_mobile/presentation/actions/slideshow.action.dart';
 import 'package:immich_mobile/presentation/actions/stack.action.dart';
 import 'package:immich_mobile/presentation/actions/upload.action.dart';
 import 'package:immich_mobile/presentation/widgets/action_buttons/base_action_button.widget.dart';
+import 'package:immich_mobile/presentation/widgets/asset_viewer/report_asset_sheet.dart';
 import 'package:immich_mobile/presentation/widgets/action_buttons/like_activity_action_button.widget.dart';
 import 'package:immich_mobile/routing/router.dart';
 
@@ -71,6 +72,7 @@ enum ActionButtonType {
   download,
   upload,
   openInBrowser,
+  report,
   unstack,
   archive,
   unarchive,
@@ -149,6 +151,11 @@ enum ActionButtonType {
         !context.isInLockedView && //
             context.asset is RemoteAsset && //
             context.isOwner,
+      ActionButtonType.report =>
+        !context.isInLockedView && //
+            !context.isOwner && //
+            context.asset is RemoteAsset && //
+            context.currentAlbum != null,
       ActionButtonType.openInfo => true,
       ActionButtonType.viewInTimeline =>
         context.timelineOrigin != TimelineOrigin.main &&
@@ -206,6 +213,14 @@ enum ActionButtonType {
         menuItem: true,
         onPressed: () => EventStream.shared.emit(const ViewerShowDetailsEvent()),
       ),
+      ActionButtonType.report => BaseActionButton(
+        label: StaticTranslations.instance.report,
+        iconData: Icons.flag_outlined,
+        menuItem: true,
+        onPressed: buildContext == null
+            ? null
+            : () => reportAsset(buildContext, (context.asset as RemoteAsset).id, context.currentAlbum!.id),
+      ),
       ActionButtonType.viewInTimeline => BaseActionButton(
         label: StaticTranslations.instance.view_in_timeline,
         iconData: Icons.image_search,
@@ -238,6 +253,8 @@ enum ActionButtonType {
     ActionButtonType.deleteLocal => 10,
     ActionButtonType.delete => 10,
     ActionButtonType.restoreTrash => 10,
+    // 5: report
+    ActionButtonType.report => 5,
     // 90: advancedInfo
     ActionButtonType.advancedInfo => 90,
     // 1: others
