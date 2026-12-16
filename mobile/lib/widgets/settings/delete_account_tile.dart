@@ -35,13 +35,15 @@ class DeleteAccountTile extends ConsumerWidget {
     final auth = ref.read(authProvider.notifier);
     final websocket = ref.read(websocketProvider.notifier);
 
+    var accountDeleted = false;
     try {
       // The page is expected to either redirect to `app.amarcord:///close` or `app.amarcord:///account-deleted` or the user dismisses the browser;
       // both end here, and what matters is the state of the session afterwards.
-      await FlutterWebAuth2.authenticate(
+      final callback = await FlutterWebAuth2.authenticate(
         url: Uri.parse('$kAccountUrl/delete').replace(queryParameters: {'mobile': Platform.operatingSystem}).toString(),
         callbackUrlScheme: 'app.amarcord',
       );
+      accountDeleted = Uri.tryParse(callback)?.path == '/account-deleted';
     } on PlatformException catch (error) {
       if (error.code != 'CANCELED') {
         _log.warning('Account deletion browser failed: $error');
@@ -50,7 +52,8 @@ class DeleteAccountTile extends ConsumerWidget {
       _log.warning('Account deletion browser failed: $error');
     }
 
-    if (await _sessionExpired(api)) {
+    // `account-deleted` forces the sign out; otherwise it depends on the session state on the server.
+    if (accountDeleted || await _sessionExpired(api)) {
       await auth.logout();
       websocket.disconnect();
       unawaited(router.replaceAll([const LoginRoute()]));
