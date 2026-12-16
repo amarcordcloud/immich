@@ -10,6 +10,7 @@
   import { assetViewerManager } from '#lib/managers/asset-viewer-manager.svelte.ts';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
   import { languageManager } from '#lib/managers/language-manager.svelte.ts';
+  import { Route } from '#lib/route.ts';
   import { getAlbumAssetActions } from '#lib/services/album.service.ts';
   import { getGlobalActions } from '#lib/services/app.service.ts';
   import { getAssetActions } from '#lib/services/asset.service.ts';
@@ -30,6 +31,7 @@
   import { ActionButton, CommandPaletteDefaultProvider, Tooltip, type ActionItem } from '@immich/ui';
   import { mdiArrowLeft, mdiArrowRight, mdiDotsVertical, mdiFlagOutline, mdiVideoOutline } from '@mdi/js';
   import { t } from 'svelte-i18n';
+  import { goto } from '$app/navigation';
 
   interface Props {
     asset: AssetResponseDto;
@@ -82,11 +84,24 @@
     title: $t('report'),
     icon: mdiFlagOutline,
     $if: () => authManager.authenticated && !isOwner && !isLocked && (!!sharedLink || !!album),
-    onAction: () =>
-      handleReportAsset(
-        sharedLink ? { assetId: asset.id, sharedLinkId: sharedLink.id } : { assetId: asset.id, albumId: album!.id },
-      ),
+    onAction: () => handleReport(),
   });
+
+  // Once reported the photo is gone: back to the album, or to the main page when it came from a public link
+  const handleReport = async () => {
+    const sent = await handleReportAsset(
+      sharedLink ? { assetId: asset.id, sharedLinkId: sharedLink.id } : { assetId: asset.id, albumId: album!.id },
+    );
+    if (!sent) {
+      return;
+    }
+
+    if (sharedLink) {
+      await goto(Route.photos());
+    } else {
+      onClose?.();
+    }
+  };
 
   const Actions = $derived(getAssetActions($t, { ...asset, stackPrimaryAssetId: stack?.primaryAssetId }, album));
   const StackActions = $derived(getStackActions($t, stack, asset));

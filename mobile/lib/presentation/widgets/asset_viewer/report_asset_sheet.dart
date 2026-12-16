@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -138,8 +139,9 @@ class _ReportAssetSheet extends HookConsumerWidget {
   }
 }
 
-/// Opens the bottom sheet to report an asset seen through an album, then confirms with a dialog once sent.
+/// Opens the bottom sheet to report an asset seen through an album, then confirms with a dialog and goes back to the album.
 Future<void> reportAsset(BuildContext context, String assetId, String albumId) async {
+  final router = context.router;
   final sent = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
@@ -156,5 +158,7 @@ Future<void> reportAsset(BuildContext context, String assetId, String albumId) a
         actions: [TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: Text(context.t.ok))],
       ),
     );
+    // The photo is gone from the album: leave the viewer and go back to it.
+    await router.maybePop();
   }
 }
