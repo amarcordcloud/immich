@@ -106,6 +106,7 @@ export const Route = {
 
   // sharing
   sharing: () => '/sharing',
+  contacts: () => '/contacts',
 
   // shared links
   sharedLinks: (params?: { filter?: SharedLinkTab }) => '/shared-links' + asQueryString(params),

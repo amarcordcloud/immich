@@ -13,6 +13,7 @@
   import { getAlbumAssetActions } from '#lib/services/album.service.ts';
   import { getGlobalActions } from '#lib/services/app.service.ts';
   import { getAssetActions } from '#lib/services/asset.service.ts';
+  import { handleReportAsset } from '#lib/services/moderation.service.ts';
   import { getPersonAssetActions } from '#lib/services/person.service.ts';
   import { getStackActions } from '#lib/services/stack.service.ts';
   import { getSharedLink, withoutIcons } from '#lib/utils.ts';
@@ -27,7 +28,7 @@
     type StackResponseDto,
   } from '@immich/sdk';
   import { ActionButton, CommandPaletteDefaultProvider, Tooltip, type ActionItem } from '@immich/ui';
-  import { mdiArrowLeft, mdiArrowRight, mdiDotsVertical, mdiVideoOutline } from '@mdi/js';
+  import { mdiArrowLeft, mdiArrowRight, mdiDotsVertical, mdiFlagOutline, mdiVideoOutline } from '@mdi/js';
   import { t } from 'svelte-i18n';
 
   interface Props {
@@ -76,6 +77,17 @@
     onAction: () => setPlayOriginalVideo(!isPlayingOriginalVideo),
   });
 
+  // Photos seen through an album or a public link can be reported, never your own. The proxy needs a signed-in user.
+  const Report: ActionItem = $derived({
+    title: $t('report'),
+    icon: mdiFlagOutline,
+    $if: () => authManager.authenticated && !isOwner && !isLocked && (!!sharedLink || !!album),
+    onAction: () =>
+      handleReportAsset(
+        sharedLink ? { assetId: asset.id, sharedLinkId: sharedLink.id } : { assetId: asset.id, albumId: album!.id },
+      ),
+  });
+
   const Actions = $derived(getAssetActions($t, { ...asset, stackPrimaryAssetId: stack?.primaryAssetId }, album));
   const StackActions = $derived(getStackActions($t, stack, asset));
   const sharedLink = getSharedLink();
@@ -117,6 +129,9 @@
     <ActionButton action={Actions.Favorite} />
     <ActionButton action={Actions.Unfavorite} />
     <ActionButton action={Actions.Edit} />
+    {#if sharedLink}
+      <ActionButton action={Report} />
+    {/if}
 
     {#if isOwner}
       <DeleteAction {asset} {onAction} {preAction} {onUndoDelete} />
@@ -164,6 +179,11 @@
         {/if}
 
         <ActionMenuItem action={PlayOriginalVideo} />
+
+        {#if Report.$if?.()}
+          <hr />
+          <ActionMenuItem action={Report} />
+        {/if}
 
         {#if isOwner}
           <hr />

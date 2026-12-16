@@ -17,6 +17,8 @@
     mdiArchiveArrowDownOutline,
     mdiCards,
     mdiCardsOutline,
+    mdiContacts,
+    mdiContactsOutline,
     mdiFolderOutline,
     mdiHeart,
     mdiHeartOutline,
@@ -70,6 +72,8 @@
     icon={mdiAccountMultipleOutline}
     activeIcon={mdiAccountMultiple}
   />
+
+  <NavbarItem title={$t('contacts')} href={Route.contacts()} icon={mdiContactsOutline} activeIcon={mdiContacts} />
 
   <NavbarGroup title={$t('library')} size="tiny" />
 
