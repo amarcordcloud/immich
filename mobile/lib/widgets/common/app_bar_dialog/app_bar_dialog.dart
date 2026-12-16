@@ -85,6 +85,14 @@ class ImmichAppBarDialog extends HookConsumerWidget {
       );
     }
 
+    ListTile buildContactsButton() {
+      return buildActionButton(
+        Icons.people_outline_rounded,
+        context.t.contacts,
+        () => context.pushRoute(const ContactsRoute()),
+      );
+    }
+
     ListTile buildSettingButton() {
       return buildActionButton(
         Icons.settings_outlined,
@@ -279,9 +287,10 @@ class ImmichAppBarDialog extends HookConsumerWidget {
                   ),
                 ),
                 if (isReadonlyModeEnabled) buildReadonlyMessage(),
-                buildAppLogButton(),
-                buildFreeUpSpaceButton(),
+                buildContactsButton(),
                 buildSettingButton(),
+                buildFreeUpSpaceButton(),
+                buildAppLogButton(),
                 buildSignOutButton(),
                 buildFooter(),
               ],
