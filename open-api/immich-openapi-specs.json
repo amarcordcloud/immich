@@ -18960,9 +18960,9 @@
     }
   },
   "info": {
-    "title": "Amarcord",
-    "description": "Amarcord API, based on Immich",
-    "version": "3.4.2",
+    "title": "Immich",
+    "description": "Immich API",
+    "version": "3.4.3",
     "contact": {}
   },
   "tags": [
