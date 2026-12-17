@@ -1363,7 +1363,7 @@
   "logged_in_as": "Effettuato l'accesso come {user}",
   "logged_out_all_devices": "Disconnesso da tutti i dispositivi",
   "logged_out_device": "Disconnesso dal dispositivo",
-  "login": "Accesso",
+  "login": "Accedi",
   "login_disabled": "L'accesso è stato disattivato",
   "login_form_api_exception": "API error, per favore ricontrolli URL del server e riprovi.",
   "login_form_email_hint": "tuaemail@email.com",

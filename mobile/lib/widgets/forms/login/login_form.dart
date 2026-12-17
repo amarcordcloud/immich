@@ -517,7 +517,7 @@ class LoginForm extends HookConsumerWidget {
                   ImmichForm(
                     onSubmit: oAuthLogin,
                     submitText: context.t.login,
-                    submitIcon: Icons.pin_outlined,
+                    submitIcon: Icons.login_rounded,
                     builder: (context, form) {
                       // Start the sign-in once; the button stays available to retry
                       if (!hasAutoLaunchedOAuth.value) {
