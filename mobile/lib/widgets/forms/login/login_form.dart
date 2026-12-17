@@ -477,12 +477,6 @@ class LoginForm extends HookConsumerWidget {
                     submitIcon: Icons.refresh_rounded,
                     builder: (_, _) => const SizedBox.shrink(),
                   ),
-                ImmichTextButton(
-                  labelText: context.t.settings,
-                  icon: Icons.settings,
-                  variant: ImmichVariant.ghost,
-                  onPressed: () => context.pushRoute(const SettingsRoute()),
-                ),
               ],
             ),
           )
@@ -492,14 +486,6 @@ class LoginForm extends HookConsumerWidget {
               mainAxisSize: MainAxisSize.max,
               children: [
                 buildVersionCompatWarning(),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: ImmichSpacing.md),
-                  child: Text(
-                    normalizeServerUrl(serverEndpointController.text),
-                    style: context.textTheme.displaySmall,
-                    textAlign: TextAlign.center,
-                  ),
-                ),
                 if (isPasswordLoginEnable.value)
                   ImmichForm(
                     onSubmit: login,
@@ -530,7 +516,7 @@ class LoginForm extends HookConsumerWidget {
                 if (isOauthEnable.value)
                   ImmichForm(
                     onSubmit: oAuthLogin,
-                    submitText: context.t.login_with_amarcord_account,
+                    submitText: context.t.login,
                     submitIcon: Icons.pin_outlined,
                     builder: (context, form) {
                       // Start the sign-in once; the button stays available to retry
@@ -561,12 +547,6 @@ class LoginForm extends HookConsumerWidget {
                   ),
                 if (!isOauthEnable.value && !isPasswordLoginEnable.value && !isPasskeyEnable.value)
                   Center(child: Text(context.t.login_disabled)),
-                ImmichTextButton(
-                  labelText: context.t.settings,
-                  icon: Icons.settings,
-                  variant: ImmichVariant.ghost,
-                  onPressed: () => context.pushRoute(const SettingsRoute()),
-                ),
               ],
             ),
           );
