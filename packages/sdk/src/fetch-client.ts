@@ -54,6 +54,18 @@ export type ActivityStatisticsResponseDto = {
     /** Number of likes */
     likes: number;
 };
+export type BulkIdsDto = {
+    /** IDs to process */
+    ids: string[];
+};
+export type BulkIdResponseDto = {
+    error?: BulkIdErrorReason;
+    errorMessage?: string;
+    /** ID */
+    id: string;
+    /** Whether operation succeeded */
+    success: boolean;
+};
 export type AdminConfigDatabaseBackupDto = {
     /** Cron expression */
     cronExpression: string;
@@ -554,6 +566,17 @@ export type TestEmailResponseDto = {
     /** Email message ID */
     messageId: string;
 };
+export type SharedLinkAdminResponseDto = {
+    /** Album ID (for album sharing) */
+    albumId: string | null;
+    /** Whether the asset is reachable through the shared link */
+    containsAsset: boolean;
+    /** Shared link ID */
+    id: string;
+    "type": SharedLinkType;
+    /** ID of the user who owns the shared link */
+    userId: string;
+};
 export type UserLicense = {
     /** Activation date */
     activatedAt: string;
@@ -640,6 +663,10 @@ export type UserAdminUpdateDto = {
     shouldChangePassword?: boolean;
     /** Storage label */
     storageLabel?: string | null;
+};
+export type RemoveUserFromAlbumsResponseDto = {
+    /** Number of albums the user was removed from */
+    count: number;
 };
 export type CalendarHeatmapResponseDto = {
     /** Start date in UTC */
@@ -942,17 +969,15 @@ export type UpdateAlbumDto = {
     isActivityEnabled?: boolean;
     order?: AssetOrder;
 };
-export type BulkIdsDto = {
-    /** IDs to process */
-    ids: string[];
-};
-export type BulkIdResponseDto = {
-    error?: BulkIdErrorReason;
-    errorMessage?: string;
-    /** ID */
-    id: string;
-    /** Whether operation succeeded */
-    success: boolean;
+export type AlbumAssetResponseDto = {
+    /** Album ID */
+    albumId: string;
+    /** ID of the user who owns the album */
+    albumOwnerId: string;
+    /** Asset ID */
+    assetId: string;
+    /** ID of the user who owns the asset */
+    assetOwnerId: string;
 };
 export type MapMarkerResponseDto = {
     /** City name */
@@ -4013,6 +4038,22 @@ export function deleteActivity({ id }: {
     }));
 }
 /**
+ * Remove assets from any album
+ */
+export function removeAssetsFromAlbumAdmin({ id, bulkIdsDto }: {
+    id: string;
+    bulkIdsDto: BulkIdsDto;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: BulkIdResponseDto[];
+    }>(`/admin/albums/${encodeURIComponent(id)}/assets`, oazapfts.json({
+        ...opts,
+        method: "DELETE",
+        body: bulkIdsDto
+    })));
+}
+/**
  * Unlink all OAuth accounts
  */
 export function unlinkAllOAuthAccountsAdmin(opts?: Oazapfts.RequestOpts) {
@@ -4278,6 +4319,33 @@ export function sendTestEmailAdmin({ adminConfigSmtpDto }: {
     })));
 }
 /**
+ * Revoke any shared link
+ */
+export function removeSharedLinkAdmin({ id }: {
+    id: string;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchText(`/admin/shared-links/${encodeURIComponent(id)}`, {
+        ...opts,
+        method: "DELETE"
+    }));
+}
+/**
+ * Retrieve any shared link
+ */
+export function getSharedLinkAdmin({ assetId, id }: {
+    assetId: string;
+    id: string;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: SharedLinkAdminResponseDto;
+    }>(`/admin/shared-links/${encodeURIComponent(id)}${QS.query(QS.explode({
+        assetId
+    }))}`, {
+        ...opts
+    }));
+}
+/**
  * Search users
  */
 export function searchUsersAdmin({ email, id, withDeleted }: {
@@ -4355,6 +4423,21 @@ export function updateUserAdmin({ id, userAdminUpdateDto }: {
         method: "PUT",
         body: userAdminUpdateDto
     })));
+}
+/**
+ * Remove a user from the albums of another user
+ */
+export function removeUserFromOwnedAlbumsAdmin({ id, userId }: {
+    id: string;
+    userId: string;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: RemoveUserFromAlbumsResponseDto;
+    }>(`/admin/users/${encodeURIComponent(id)}/album-users/${encodeURIComponent(userId)}`, {
+        ...opts,
+        method: "DELETE"
+    }));
 }
 /**
  * Retrieve calendar heatmap activity
@@ -4592,6 +4675,20 @@ export function addAssetsToAlbum({ id, bulkIdsDto }: {
         method: "PUT",
         body: bulkIdsDto
     })));
+}
+/**
+ * Retrieve an asset of an album
+ */
+export function getAlbumAsset({ assetId, id }: {
+    assetId: string;
+    id: string;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: AlbumAssetResponseDto;
+    }>(`/albums/${encodeURIComponent(id)}/assets/${encodeURIComponent(assetId)}`, {
+        ...opts
+    }));
 }
 /**
  * Retrieve album map markers
@@ -8183,6 +8280,13 @@ export enum UserAvatarColor {
     Gray = "gray",
     Amber = "amber"
 }
+export enum BulkIdErrorReason {
+    Duplicate = "duplicate",
+    NoPermission = "no_permission",
+    NotFound = "not_found",
+    Unknown = "unknown",
+    Validation = "validation"
+}
 export enum TranscodeHWAccel {
     Nvenc = "nvenc",
     Qsv = "qsv",
@@ -8292,6 +8396,10 @@ export enum NotificationType {
     ClusterGroupRequest = "ClusterGroupRequest",
     Custom = "Custom"
 }
+export enum SharedLinkType {
+    Album = "ALBUM",
+    Individual = "INDIVIDUAL"
+}
 export enum UserStatus {
     Active = "active",
     Removing = "removing",
@@ -8319,13 +8427,6 @@ export enum AlbumUserRole {
     Editor = "editor",
     Owner = "owner",
     Viewer = "viewer"
-}
-export enum BulkIdErrorReason {
-    Duplicate = "duplicate",
-    NoPermission = "no_permission",
-    NotFound = "not_found",
-    Unknown = "unknown",
-    Validation = "validation"
 }
 export enum Permission {
     All = "all",
@@ -8721,10 +8822,6 @@ export enum SearchSuggestionType {
     CameraMake = "camera-make",
     CameraModel = "camera-model",
     CameraLensModel = "camera-lens-model"
-}
-export enum SharedLinkType {
-    Album = "ALBUM",
-    Individual = "INDIVIDUAL"
 }
 export enum AssetIdErrorReason {
     Duplicate = "duplicate",
