@@ -136,10 +136,6 @@ const config = {
             title: 'Company',
             items: [
               {
-                label: 'FUTO',
-                href: 'https://futo.tech/',
-              },
-              {
                 label: 'Purchase',
                 href: 'https://buy.immich.app/',
               },

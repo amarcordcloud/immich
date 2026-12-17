@@ -4,4 +4,3 @@ The mobile app can be downloaded from the following places:
 - [Google Play Store](https://play.google.com/store/apps/details?id=cloud.amarcord.app)
 - [GitHub Releases (APK)](https://github.com/immich-app/immich/releases)
 - Obtainium: You can get your Obtainium config link from the [Utilities page of your Immich server](https://app.amarcord.cloud/utilities).
-- [FUTO F-Droid](https://get.immich.app/fdroid)

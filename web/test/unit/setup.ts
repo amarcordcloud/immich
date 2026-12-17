@@ -10,7 +10,7 @@ vi.mock('$app/state', () => import('#test/unit/mocks/app-state.svelte.ts'));
 
 vi.mock('$app/env/public', () => ({
   PUBLIC_IMMICH_BUY_HOST: 'https://buy.immich.app',
-  PUBLIC_IMMICH_PAY_HOST: 'https://pay.futo.org',
+  PUBLIC_IMMICH_PAY_HOST: '',
 }));
 
 vi.mock('$env/dynamic/public', () => ({
